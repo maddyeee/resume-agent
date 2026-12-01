@@ -1,0 +1,39 @@
+# Resume Agent: packaging.
+#
+# The app is always installed "editable" into the project's own .venv (the installer runs
+# `uv pip install -e .`). Editable matters: ra/util.py finds bank/, applications/, templates/ and
+# config.yaml next to the code, so the code has to stay in this folder.
+#
+# What the install gives you is the `ra` command in .venv/bin (Mac/Linux) or .venv\Scripts (Windows).
+# Skills and the background runner call `ra <cmd>`, which is the same on every system.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resume-agent"
+version = "0.1.0"
+description = "Tailors a resume to a job posting from your own bank of facts, scores it, and drafts outreach. Runs on your own Claude Code login."
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.0",
+    "pymupdf>=1.24",
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
+    "pydantic>=2.6",
+    "ruamel.yaml>=0.18",
+]
+
+[project.optional-dependencies]
+# Only needed to run the tests: `uv pip install -e ".[dev]"`
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ra = "ra.__main__:main"
+
+[tool.setuptools]
+packages = ["ra", "web"]
+
+[tool.pytest.ini_options]
+testpaths = ["ra/tests"]

@@ -1,0 +1,28 @@
+summary: >-
+  Registered Nurse with 4 years of medical-surgical experience providing direct patient care for post-surgical
+  patients on a 32-bed medical-surgical unit, holding BLS and ACLS. Documents assessments, medications and care
+  plans in Epic and precepted 6 new graduate nurses.
+experience:
+  - id: saguaro-rn
+    bullets:
+      - "Provide direct patient care for 5 to 6 post-surgical patients per shift on a 32-bed medical-surgical unit"
+      - "Document assessments, medications and care plans in Epic"
+      - "Precepted 6 new graduate nurses during their 12-week orientation"
+      - "Led a bedside shift report pilot that cut handoff time from 40 minutes to 25 minutes"
+      - "Served on the unit falls committee; unit falls dropped 18% in 2023"
+  - id: desert-bloom-assistant
+    bullets:
+      - "Assisted 10 to 12 residents per shift with activities of daily living"
+      - "Recorded vital signs and intake and output in PointClickCare"
+projects:
+  - id: call-light-capstone
+    bullets:
+      - "Led a capstone project on reducing call-light response times on a 24-bed unit"
+      - "Average response time fell from 6 minutes to 4 minutes over 8 weeks"
+skills:
+  - label: Clinical
+    items: [Post-surgical patients, Assessments, Medications, Care plans, Vital signs]
+  - label: Systems
+    items: [Epic, PointClickCare]
+  - label: Unit work
+    items: [Bedside shift report, Precepting new graduate nurses]

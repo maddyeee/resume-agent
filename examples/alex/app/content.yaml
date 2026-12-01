@@ -1,0 +1,36 @@
+summary: >-
+  Backend Engineer with 3 years at Northwind Logistics building REST APIs in Python and Django on
+  PostgreSQL and Redis, running services in Docker and Kubernetes, and keeping CI/CD fast. Cut API latency
+  from 820 ms to 310 ms. B.S. in Computer Science.
+coursework:
+  lakeview-bs: [Distributed Systems, Databases]
+experience:
+  - id: northwind-backend
+    bullets:
+      - "Built and maintained REST APIs in Python and Django for a shipment-tracking platform with 40+ carrier integrations."
+      - "Cut p95 API latency from 820 ms to 310 ms by adding Redis caching and rewriting 12 slow PostgreSQL queries."
+      - "Moved 9 services from virtual machines to Docker containers on Kubernetes, improving reliability of deployments."
+      - "Set up CI/CD with GitHub Actions, where a suite of 1,400 unit tests written with pytest runs in 6 minutes."
+      - "Wrote a nightly Celery job that reconciles 250,000 shipment records against carrier feeds and stores reports in Amazon S3."
+      - "Reviewed code for a team of 5 engineers and mentored 2 interns."
+  - id: brightlane-intern
+    bullets:
+      - "Built 4 React components for an internal analytics dashboard used by 30 analysts and raised component test coverage from 55% to 85% with Jest tests in JavaScript."
+projects:
+  - id: trailmap
+    bullets:
+      - "Wrote a map tile server in Go that reads tiles from SQLite, with a median response time of 12 ms."
+      - "Exposed route search over gRPC, packaged the server as a Docker image, and open-sourced it on GitHub (300+ stars)."
+  - id: feed-ranker
+    bullets:
+      - "Trained a gradient-boosted ranking model with scikit-learn on 2 million click events prepared with pandas."
+      - "Improved ranking quality over the course baseline from 0.61 to 0.68."
+skills:
+  - label: Languages
+    items: [Python, Go, JavaScript]
+  - label: Backend
+    items: [Django, REST APIs, PostgreSQL, Redis, Celery, gRPC]
+  - label: Infrastructure
+    items: [Docker, Kubernetes, CI/CD, GitHub Actions, Amazon S3]
+  - label: Testing
+    items: [pytest, Jest, unit testing]

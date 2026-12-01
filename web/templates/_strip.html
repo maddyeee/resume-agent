@@ -1,0 +1,15 @@
+<ol class="strip" id="strip" data-url="{{ url_for('app_strip', aid=aid) }}" {% if st.running %}data-live="1"{% endif %}>
+  {% for s in st.strip %}
+  <li class="{{ s.state }}">
+    <span class="name">{{ s.name }}</span>
+    <span class="detail">{{ s.detail or ('needs you' if s.state == 'wait' else 'waiting' if s.state == 'todo' else '') }}</span>
+    {% if s.job_id %}
+    <form method="post" action="{{ url_for('job_cancel', jid=s.job_id) }}"><input type="hidden" name="_token" value="{{ token }}">
+      <button class="secondary small">Cancel</button></form>
+    {% elif s.retry %}
+    <form method="post" action="{{ url_for('app_action', aid=aid) }}"><input type="hidden" name="_token" value="{{ token }}">
+      <input type="hidden" name="action" value="{{ s.retry }}"><button class="secondary small">Retry</button></form>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>

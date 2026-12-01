@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Set up · Resume Agent{% endblock %}
+{% block body %}
+{% set steps = [('computer', 'This computer'), ('you', 'About you'), ('material', 'Your resume'), ('import', 'Build your bank'), ('review', 'Look it over')] %}
+{% set failed = checks|rejectattr('ok')|list %}
+<div class="pagehead"><div>
+  <h1>{{ 'Your setup' if bank else 'Welcome. Let’s set this up.' }}</h1>
+  <p class="sub">Five short steps. Everything stays on this computer, and every Claude run uses your own Claude account.</p>
+</div></div>
+
+<ol class="strip">
+  {% for key, label in steps %}
+  {% set state = 'done' if (key == 'computer' and not failed) or (key == 'you' and form.name) or (key == 'material' and readable) or (key in ('import', 'review') and bank)
+                 else 'active' if key == 'import' and job and job.active else 'wait' if key == step or (key == 'computer' and failed) else 'todo' %}
+  <li class="{{ state }}"><a class="name" href="#{{ key }}" style="color:inherit">{{ label }}</a>
+    <span class="detail">{{ 'done' if state == 'done' else 'running' if state == 'active' else 'needs you' if state == 'wait' else '' }}</span></li>
+  {% endfor %}
+</ol>
+
+{# ---------- 1. this computer ---------- #}
+<section class="card" id="computer">
+  <div class="cardhead"><h2>1. This computer</h2><span class="pill {{ 'bad' if failed else 'ok' }}">{{ failed|length ~ ' to fix' if failed else 'ready' }}</span></div>
+  <ul class="checks">
+    {% for c in checks %}
+    <li class="{{ 'ok' if c.ok else 'no' }}"><span class="mark">{{ '✓' if c.ok else '!' }}</span>
+      <div><span class="strong">{{ c.label }}</span>{% if c.detail %} <span class="muted small">{{ c.detail }}</span>{% endif %}
+        {% if not c.ok %}<div class="small">{{ c.fix }}</div>
+        {% if c.fix_cmd %}<div class="cmd"><code id="fix-{{ c.id }}">{{ c.fix_cmd }}</code><button type="button" class="secondary small" data-copy="#fix-{{ c.id }}">Copy</button></div>{% endif %}{% endif %}</div></li>
+    {% endfor %}
+  </ul>
+  <a class="btn secondary small" href="{{ url_for('setup_page') }}" style="margin-top:12px">Check again</a>
+</section>
+
+{# ---------- 2. about you ---------- #}
+<section class="card" id="you">
+  <h2>2. About you</h2>
+  {% if bank %}
+  <p class="muted">Your details are in your bank now. Change them on the <a href="{{ url_for('bank_page') }}">Bank page</a>.</p>
+  {% else %}
+  <p class="muted small">This goes at the top of every resume. Only your name and email are required.</p>
+  <form method="post" action="{{ url_for('setup_profile') }}">
+    <input type="hidden" name="_token" value="{{ token }}">
+    <div class="row">
+      <div><label for="name">Full name</label><input type="text" id="name" name="name" value="{{ form.name }}" required></div>
+      <div><label for="email">Email</label><input type="text" id="email" name="email" value="{{ form.email }}" required></div>
+    </div>
+    <div class="row">
+      <div><label for="phone">Phone</label><input type="text" id="phone" name="phone" value="{{ form.phone }}"></div>
+      <div><label for="location">City, state</label><input type="text" id="location" name="location" value="{{ form.location }}"></div>
+      <div style="flex:0 0 24%"><label for="years_experience">Years of work experience</label><input type="text" id="years_experience" name="years_experience" value="{{ form.years_experience }}" placeholder="e.g. 2"></div>
+    </div>
+    <div class="row">
+      <div><label for="linkedin">LinkedIn</label><input type="text" id="linkedin" name="linkedin" value="{{ form.linkedin }}" placeholder="linkedin.com/in/your-handle"></div>
+      <div><label for="github">GitHub</label><input type="text" id="github" name="github" value="{{ form.github }}" placeholder="optional"></div>
+      <div><label for="website">Website or portfolio</label><input type="text" id="website" name="website" value="{{ form.website }}" placeholder="optional"></div>
+    </div>
+    <label for="target_roles">The jobs you are applying for</label>
+    <input type="text" id="target_roles" name="target_roles" value="{{ form.target_roles }}" placeholder="e.g. Marketing Analyst, Growth Marketing Associate">
+    <fieldset class="sizes" style="margin-top:18px">
+      <legend>Which comes first on your resume?</legend>
+      <label class="size"><input type="radio" name="layout" value="student" {{ 'checked' if layout_now != 'experienced' }}>
+        <span><span class="strong">Education first</span><span class="muted small">Still studying, or graduated recently.</span></span></label>
+      <label class="size"><input type="radio" name="layout" value="experienced" {{ 'checked' if layout_now == 'experienced' }}>
+        <span><span class="strong">Experience first</span><span class="muted small">A few years of work to lead with.</span></span></label>
+    </fieldset>
+    <button style="margin-top:16px">Save and continue</button>
+  </form>
+  {% endif %}
+</section>
+
+{# ---------- 3. your resume ---------- #}
+<section class="card" id="material">
+  <h2>3. Your resume</h2>
+  {% if bank %}
+  <p class="muted">Imported. To add a job or project later, describe it on the <a href="{{ url_for('bank_page') }}">Bank page</a>.</p>
+  {% else %}
+  <p class="muted small">Upload the resume you use now (PDF works best), or paste its text. Add anything that is not on it: projects, courses, numbers you remember. This is the only material your resumes will ever be written from.</p>
+  <form method="post" action="{{ url_for('setup_upload') }}" enctype="multipart/form-data">
+    <input type="hidden" name="_token" value="{{ token }}">
+    <label for="files">Resume files</label>
+    <input type="file" id="files" name="files" multiple accept=".pdf,.txt,.md,.tex">
+    <label for="notes">Paste text, or add what is missing</label>
+    <textarea id="notes" name="notes" style="min-height:140px" placeholder="Paste your resume here if the upload did not read well, or write down projects and results that are not on it."></textarea>
+    <button class="secondary" style="margin-top:12px">Add</button>
+  </form>
+  {% for u in uploads %}
+  <div class="msg"><div class="cardhead"><span class="strong">{{ 'What you typed' if u.notes else u.text_file }}</span>
+      <span class="pill {{ 'bad' if u.problem else 'ok' }}">{{ 'needs a look' if u.problem else '{:,}'.format(u.chars) ~ ' characters read' }}</span></div>
+    {% if u.problem %}<p class="err small" style="margin:8px 0 0">{{ u.problem }}</p>{% endif %}
+    <div class="text small muted">{{ u.preview }}{{ '…' if u.chars > 600 }}</div></div>
+  {% endfor %}
+  {% endif %}
+</section>
+
+{# ---------- 4. build the bank ---------- #}
+<section class="card" id="import">
+  <h2>4. Build your bank</h2>
+  {% if job and job.active %}
+  <p><span class="pill warn is-live"><i class="live-dot"></i>Reading your resume</span> <span class="muted small">This takes a few minutes and uses your Claude plan. You can leave this page open.</span></p>
+  <div class="log" data-stream="{{ url_for('job_stream', jid=job.id, since=job.log|length) }}">{{ job.log|join('\n') }}
+</div>
+  {% elif bank %}
+  <p class="muted">Done: {{ bank.items|length }} job{{ 's' if bank.items|length != 1 }} and project{{ 's' if bank.items|length != 1 }} in your bank.</p>
+  {% else %}
+  <p class="muted small">Claude reads what you uploaded and files it as jobs, projects and small facts. It only restates what you wrote; anything it adds that is not in your upload is held back for you to accept.</p>
+  {% if job and job.status == 'error' %}<p class="err">The last attempt stopped: {{ job.error }}</p>{% endif %}
+  <div class="btnrow">
+    <form method="post" action="{{ url_for('setup_import') }}"><input type="hidden" name="_token" value="{{ token }}">
+      <button {{ 'disabled' if failed or not form.name or not readable }}>Build my bank</button></form>
+    <form method="post" action="{{ url_for('setup_empty') }}"><input type="hidden" name="_token" value="{{ token }}">
+      <button class="secondary" {{ 'disabled' if not form.name }} title="Add each job and project yourself by describing it">I have no resume: start empty</button></form>
+  </div>
+  {% if failed %}<p class="muted small" style="margin-top:10px">Fix step 1 first: the import needs Claude Code signed in.</p>
+  {% elif not form.name %}<p class="muted small" style="margin-top:10px">Fill in step 2 first.</p>
+  {% elif not readable %}<p class="muted small" style="margin-top:10px">Add a readable resume in step 3 first.</p>{% endif %}
+  {% endif %}
+</section>
+
+{# ---------- 5. look it over ---------- #}
+{% if bank %}
+<section class="card" id="review">
+  <div class="cardhead"><h2>5. Look it over</h2>
+    <form method="post" action="{{ url_for('setup_review') }}"><input type="hidden" name="_token" value="{{ token }}">
+      <input type="hidden" name="action" value="accept"><button class="secondary small">It all looks right</button></form></div>
+  <p class="muted small">This is what your resumes will be written from. Reading it once is worth it: fix a line on the Bank page, or leave it. Nothing here is required.</p>
+
+  {% set held = (pending.check.held or []) %}
+  {% if held %}
+  <h3>Held back: not found in what you uploaded</h3>
+  <p class="muted small">These will not be used unless you say they are true (Bank page, under the job or project).</p>
+  <ul class="fixes">{% for h in held %}<li>{{ h.text }} <span class="muted small">({{ h.item }}; {{ h.why }})</span></li>{% endfor %}</ul>
+  {% endif %}
+
+  {% if pending.skills %}
+  <h3 id="skills">Where did you use these? <span class="badge">{{ pending.skills|length }}</span></h3>
+  <p class="muted small">Your resume lists these as skills, but not under any job or project. A resume here only names a skill where you used it, so until you choose, they stay off every resume.</p>
+  <form method="post" action="{{ url_for('setup_review') }}">
+    <input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="place_all">
+    {% for s in pending.skills %}
+    <div class="confirm"><input type="hidden" name="skill{{ loop.index0 }}" value="{{ s.skill }}">
+      <span class="strong">{{ s.skill }}</span>
+      <select name="item{{ loop.index0 }}" class="smallselect" aria-label="Where you used {{ s.skill }}"><option value="">Not decided yet</option>
+        {% for iid, it in bank.items.items() %}<option value="{{ iid }}">{{ it.title }}{% if it.org %}, {{ it.org }}{% endif %}</option>{% endfor %}
+        <option value="-">Leave it out</option></select></div>
+    {% endfor %}
+    <button style="margin-top:6px">Save where I used them</button>
+  </form>
+  {% endif %}
+
+  {% if pending.questions %}
+  <h3>Things your resume did not say</h3>
+  <ul class="fixes">{% for q in pending.questions %}<li>{{ q.question }}{% if q.quote %} <span class="muted small">(“{{ q.quote }}”)</span>{% endif %}</li>{% endfor %}</ul>
+  <p class="muted small">Fill these in on the <a href="{{ url_for('bank_page') }}">Bank page</a> when you can.</p>
+  {% endif %}
+
+  <div class="board" style="margin-top:18px">
+    {% for it in bank.items.values()|sort(attribute='priority')|sort(attribute='kind') %}
+    <article class="pin tone" style="--h:{{ it.org|hue }};--i:{{ loop.index0 }}">
+      <div class="pin-media" style="padding:18px 20px">
+        <div class="strong" style="color:var(--ink)">{{ it.title }}</div>
+        <div class="small">{{ it.org }}{% if it.dates() %} · {{ it.dates()|replace('--', '–') }}{% endif %}</div>
+        <ul class="small" style="margin:10px 0 0;padding-left:16px;color:var(--ink)">{% for f in it.facts %}<li>{{ f.text }}{% if f.confidence == 'unverified' %} <span class="pill warn">held back</span>{% endif %}</li>{% endfor %}</ul>
+        {% if it.tech %}<div class="chips" style="margin-top:10px">{% for t in it.tech[:14] %}<span class="pill">{{ t }}</span>{% endfor %}</div>{% endif %}
+      </div>
+      <div class="pin-foot" style="padding:0 6px">
+        {% if it.facts|selectattr('confidence', 'equalto', 'imported')|list %}
+        <form method="post" action="{{ url_for('setup_review') }}"><input type="hidden" name="_token" value="{{ token }}">
+          <input type="hidden" name="action" value="accept"><input type="hidden" name="item" value="{{ it.id }}"><button class="secondary small">Looks right</button></form>
+        {% else %}<span class="pill ok">looked over</span>{% endif %}
+        <a class="pill" href="{{ url_for('bank_page') }}#{{ it.id }}">fix a line</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="btnrow" style="margin-top:8px"><a class="btn" href="{{ url_for('new_form') }}">Add my first posting →</a>
+    <a class="btn secondary" href="{{ url_for('bank_page') }}">Open my bank</a></div>
+</section>
+{% endif %}
+{% endblock %}

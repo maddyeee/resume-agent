@@ -1,0 +1,46 @@
+{# The form view of the resume. Locked while the LaTeX has a hand-edited layout: saving here would rebuild the
+   page from the template and silently drop that layout. #}
+{% set locked = latex and latex.manual %}
+{% if locked %}
+<div class="notice" style="margin:0 0 14px">
+  This resume has a layout you edited in LaTeX, so the fields are read-only. Edit on the LaTeX tab, or
+  <form method="post" action="{{ url_for('app_action', aid=aid) }}" class="inline"><input type="hidden" name="_token" value="{{ token }}">
+    <input type="hidden" name="action" value="latex_reset"><button class="secondary small">Return to the standard layout</button></form>
+  <span class="muted small">Your wording stays; only the layout changes go back.</span>
+</div>
+{% endif %}
+<fieldset {{ 'disabled' if locked }}>
+  <label for="ed-summary" style="margin-top:0">Summary</label>
+  <div class="bullet"><textarea id="ed-summary" data-f="summary" rows="3">{{ content.summary }}</textarea><span></span><div class="viol"></div></div>
+  {% for sec, heading in (('experience', 'Experience'), ('projects', 'Projects')) %}
+  <h3>{{ heading }}</h3>
+  <div data-sec="{{ sec }}">
+    {% for e in content[sec] %}
+    <div class="entry" data-id="{{ e.id }}">
+      <div class="entryhead"><span class="strong">{{ items[e.id].title if e.id in items else e.id }}</span>
+        {% if sec == 'projects' %}<button type="button" class="secondary small" data-act="remove-entry">Remove project</button>{% endif %}</div>
+      <input type="{{ 'text' if sec == 'projects' else 'hidden' }}" data-f="title" value="{{ e.title or '' }}" aria-label="Title on the resume" placeholder="Title on the resume (leave blank to use the bank title)">
+      <div class="bullets">
+        {% for b in e.bullets %}<div class="bullet"><textarea data-f="bullet" rows="2" aria-label="Bullet">{{ b }}</textarea><button type="button" class="icon" data-act="remove-bullet" aria-label="Remove bullet" title="Remove bullet">×</button><div class="viol"></div></div>{% endfor %}
+      </div>
+      <div class="btnrow">
+        <button type="button" class="secondary small" data-act="add-bullet">Add bullet</button>
+        <select data-act="bank-bullet" aria-label="Insert a bullet from your bank" class="smallselect"><option value="">Insert a bullet from your bank…</option>{% for bb in (items[e.id].bullets if e.id in items else []) %}<option>{{ bb }}</option>{% endfor %}</select>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if sec == 'projects' %}
+  <select data-act="add-project" aria-label="Add a project from your bank" class="smallselect" style="margin-top:10px"><option value="">Add a project from your bank…</option>
+    {% for iid, it in items.items() if it.kind == 'project' %}<option value="{{ iid }}">{{ it.title }}</option>{% endfor %}</select>
+  {% endif %}
+  {% endfor %}
+  <h3>Technical skills</h3>
+  <div id="ed-skills">
+    {% for g in content.skills %}<div class="row skill"><input type="text" data-f="label" value="{{ g.label }}" aria-label="Skills row label" style="flex:0 0 28%"><input type="text" data-f="items" value="{{ g['items']|join(', ') }}" aria-label="Skills, comma separated"><span style="flex:none"><button type="button" class="icon" data-act="remove-skill" aria-label="Remove skills row" title="Remove row">×</button></span></div>{% endfor %}
+  </div>
+  <div class="btnrow" style="margin-top:12px">
+    <button type="button" class="secondary small" data-act="add-skill">Add skills row</button>
+    <button type="button" class="small" data-act="check-now">Check now</button>
+  </div>
+</fieldset>

@@ -1,0 +1,7 @@
+flask>=3.0
+pymupdf>=1.24
+jinja2>=3.1
+pyyaml>=6.0
+pydantic>=2.6
+pytest>=8.0
+ruamel.yaml>=0.18

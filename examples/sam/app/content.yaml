@@ -1,0 +1,33 @@
+summary: >-
+  Marketing Analyst with 2 years at Harbor & Pine Outfitters running A/B tests, reporting campaign performance
+  in Tableau, and segmenting customers with SQL and Excel. Lifted email click-through rate from 2.1% to 3.4%.
+coursework:
+  eastfield-ba: [Marketing Research, Statistics]
+experience:
+  - id: harbor-analyst
+    bullets:
+      - "Ran 14 A/B tests on email subject lines and landing pages, lifting click-through rate from 2.1% to 3.4%."
+      - "Built a weekly Tableau dashboard of campaign performance that 6 managers use."
+      - "Managed a Google Ads budget of $120,000 a year and lowered cost per acquisition by 22%."
+      - "Segmented 85,000 customers with SQL and Excel for 5 seasonal campaigns."
+      - "Grew the email list from 40,000 to 58,000 subscribers in 12 months using Mailchimp."
+      - "Wrote SEO briefs for 30 product pages; organic sessions measured in Google Analytics rose 35% year over year."
+  - id: greenleaf-intern
+    bullets:
+      - "Scheduled 120 social media posts and designed 25 graphics in Canva for a fundraiser that raised $48,000, 15% above its goal."
+projects:
+  - id: spending-survey
+    bullets:
+      - "Designed and ran a 22-question survey in Qualtrics that collected 412 responses."
+      - "Analysed the results in Excel and found that 61% of respondents used a budgeting app."
+  - id: neighborhood-newsletter
+    bullets:
+      - "Write and send a monthly neighborhood newsletter to 900 subscribers with Mailchimp."
+      - "The newsletter has an average open rate of 48%."
+skills:
+  - label: Analytics
+    items: [Google Analytics, SQL, Microsoft Excel, Tableau, A/B testing]
+  - label: Channels
+    items: [Google Ads, SEO, social media]
+  - label: Tools
+    items: [Mailchimp, Canva, Qualtrics]

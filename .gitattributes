@@ -1,0 +1,22 @@
+# Line endings are fixed per file type, so a copy made on Windows still runs on a Mac and the other way round.
+* text=auto
+
+# Run by bash or Python: LF, or the first line ("#!/bin/bash\r") stops working.
+*.sh       text eol=lf
+*.command  text eol=lf
+*.py       text eol=lf
+*.toml     text eol=lf
+*.yaml     text eol=lf
+*.yml      text eol=lf
+*.j2       text eol=lf
+*.md       text eol=lf
+*.json     text eol=lf
+
+# Run by Windows: CRLF.
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+*.ps1      text eol=crlf
+
+*.pdf      binary
+*.png      binary
+*.ico      binary

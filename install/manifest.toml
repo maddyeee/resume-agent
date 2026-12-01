@@ -1,0 +1,60 @@
+# What the installer puts on a computer, and which version. One list for both systems:
+# install.sh (Mac, Linux) and install.ps1 (Windows) read this file and nothing else decides a version.
+#
+# Format: plain TOML that a shell script can also read. Keep every value on ONE line, strings in double
+# quotes, lists as ["a", "b"]. The readers are `manifest` in install.sh and `Get-Manifest` in install.ps1.
+# Put comments on their own lines, never after a value.
+#
+# To move to a newer version: change the number here, then run the installer with --dry-run to see the
+# exact commands. Re-running the installer never downgrades or reinstalls something that already works.
+
+[uv]
+# Installs Python and the app's packages. https://docs.astral.sh/uv/getting-started/installation/
+# Releases: https://github.com/astral-sh/uv/releases
+version = "0.13.10"
+
+[python]
+# Fetched by uv for this app's .venv only. Not installed system-wide.
+# https://docs.astral.sh/uv/pip/environments/
+version = "3.12"
+
+[claude_code]
+# https://code.claude.com/docs/en/setup#install-a-specific-version
+# `version` is what a fresh install gets; Claude Code then keeps itself up to date in the background.
+# `min_version` is the oldest version this app accepts when Claude Code is already there (older: `claude update`).
+# Keep min_version equal to MIN_CLAUDE in web/system.py (a test checks it).
+version = "2.1.332"
+min_version = "2.1.318"
+
+[git]
+# Windows only: Claude Code runs commands through Git Bash. https://git-scm.com/install/windows
+# winget package: https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Git/Git
+# version "" means: whatever winget offers today.
+winget_id = "Git.Git"
+version = "2.56.1"
+
+[tinytex]
+# A small LaTeX. https://yihui.org/tinytex/  Releases: https://github.com/rstudio/tinytex-releases/releases
+# bundle "TinyTeX-1" is about 100 LaTeX packages (64 MB download on a Mac, 70 MB on Windows).
+# A release is a snapshot of one TeX Live year. Adding packages to an old snapshot stops working when the
+# next TeX Live comes out (each spring), so move `version` forward about once a year.
+version = "2026.11"
+bundle = "TinyTeX-1"
+# TeX Live packages the resume and cover letter templates need. Most are in the bundle already; the installer
+# adds the missing ones with `tlmgr install` (today: enumitem and hyphenat).
+packages = ["latex", "pdftex", "geometry", "lm", "ec", "hyphenat", "enumitem", "hyperref"]
+# The check that decides whether anything is missing: every one of these must be found by `kpsewhich`.
+files = ["article.cls", "fontenc.sty", "inputenc.sty", "geometry.sty", "lmodern.sty", "ecrm1000.tfm", "hyphenat.sty", "enumitem.sty", "hyperref.sty", "url.sty", "glyphtounicode.tex", "pdftexspace.tfm"]
+
+[tinytex.provides]
+# Each \usepackage{...} and \input{...} in templates/*.tex.j2 -> the TeX Live package that ships it.
+# A test fails when a template starts using a package that is not listed here, so this list and `packages`
+# above cannot fall behind the templates.
+geometry = "geometry"
+fontenc = "latex"
+inputenc = "latex"
+lmodern = "lm"
+hyphenat = "hyphenat"
+enumitem = "enumitem"
+hyperref = "hyperref"
+glyphtounicode = "pdftex"

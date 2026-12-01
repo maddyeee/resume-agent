@@ -1,0 +1,53 @@
+# Tunables for the ATS resume agent.
+target_score: 95          # /tailor loops until ats score >= this and all gates pass
+max_iterations: 6        # tailor rounds per run; `ra check` says LIMIT at this round
+plateau_delta: 1.0        # stop early if score gains < this over 2 rounds
+fill_min: 0.92            # page fill ratio for full Length/Format points
+allow_planned_projects: false
+
+# Projects section: a few solid projects that add to Experience, not a list. `ra check` fails the
+# "projects" gate when a resume breaks these.
+projects:
+  max: 3                  # most projects on one resume
+  bullets_min: 2          # each project: what was built, then the result (one fact in the bank = one bullet is allowed)
+  bullets_max: 3
+
+# Resume layout. "student" puts Education above Experience; "experienced" puts Experience first.
+# For full control, list the sections yourself: sections: [summary, experience, projects, education, skills]
+resume:
+  layout: student
+  headings: {}            # rename a heading, e.g. {skills: "TECHNICAL SKILLS"}
+
+# Extra vocabulary for a field (files in ra/vocab/packs/). The check itself works without any.
+vocab:
+  packs: []               # e.g. [hardware] for chip design and verification
+
+followup_business_days: 5 # follow-up due N business days after applied/contacted with no reply
+max_followups: 2          # stop reminding after this many follow-ups on one application
+
+# Fit check: runs right after analysis, before any tailor run is spent.
+fit:
+  strong_ceiling: 95      # honest ceiling at or above this, with no posting flags = strong fit
+  weak_ceiling: 88        # below this, or a stated requirement not met = weak fit
+  auto_tailor: strong     # strong: tailor strong fits without asking | always | never
+
+server:
+  host: 127.0.0.1         # never expose: the server spawns Claude Code with tool permissions
+  port: 5057
+  concurrency: 2          # max simultaneous `claude -p` runs
+
+# Per-stage model passed to `claude -p --model`: sonnet, opus, haiku, or a full model name.
+# auto = the model your own Claude account uses by default, except on a Pro plan, where it means sonnet
+#        (one Opus tailor run can use up a whole Pro session). Tailoring is the judgment-heavy stage, so it
+#        gets the account's best; Sonnet everywhere else conserves your usage.
+# A stage that is not listed uses sonnet.
+models:
+  analyze: sonnet
+  tailor: auto
+  recruiters: sonnet
+  outreach: sonnet
+  add_project: sonnet
+  import_resume: sonnet
+  gap_spec: sonnet
+  followup: sonnet
+  interview_prep: sonnet

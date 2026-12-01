@@ -1,0 +1,9 @@
+{# One line that says where the PDF comes from: the .tex, the engine, and the page count. #}
+{% if latex %}
+<div class="srcbar" id="srcbar">
+  <span><span class="strong">LaTeX</span> → {{ latex.engine or 'pdfLaTeX' }} → PDF{% if latex.pages %} · <span class="{{ 'ok' if latex.pages == 1 else 'err' }}">{{ latex.pages }} page{{ 's' if latex.pages != 1 }}</span>{% endif %}{% if latex.fill and latex.pages == 1 %} · {{ (100 * latex.fill)|round|int }}% full{% endif %}{% if latex.manual %} · <span class="warn">your layout</span>{% endif %}{% if rep and rep.ok %} · <span class="strong {{ 'ok' if rep.passed else 'warn' }}">{{ rep.score }} / 100</span>{% endif %}</span>
+  <span class="links"><a href="#editor" data-open-tab="latex">Edit LaTeX</a>
+    <a href="{{ url_for('files', relpath=aid ~ '/' ~ latex.name) }}" download>.tex ↓</a>
+    {% if resume_pdf %}<a href="{{ url_for('files', relpath=aid ~ '/' ~ resume_pdf) }}" target="_blank">PDF ↗</a>{% endif %}</span>
+</div>
+{% endif %}

@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit(/applications/**)",
+      "Write(/applications/**)",
+      "Edit(/bank/**)",
+      "Write(/bank/**)",
+      "Bash(ra *)",
+      "WebSearch",
+      "WebFetch",
+      "Skill",
+      "Agent"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Bash(rm *)",
+      "Bash(curl *)"
+    ]
+  }
+}

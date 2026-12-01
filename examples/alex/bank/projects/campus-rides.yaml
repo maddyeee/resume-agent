@@ -1,0 +1,17 @@
+id: campus-rides
+kind: project
+title: "Campus Rides: Rideshare Board for Students"
+org: Senior capstone, team of 4
+date_label: "2022"
+priority: 3
+tech: [Java, Spring Boot, MySQL, REST APIs]
+facts:
+  - text: "Built the booking service in Java with Spring Boot and MySQL as one of a team of 4."
+    confidence: confirmed
+    source: example
+  - text: "The pilot handled 600 ride requests from 150 students in its first month."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Built the booking service of a student rideshare board in Java with Spring Boot and MySQL (team of 4)."
+  - "Ran a pilot that handled 600 ride requests from 150 students in its first month."

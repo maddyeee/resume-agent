@@ -1,0 +1,32 @@
+id: harbor-analyst
+kind: experience
+title: Marketing Analyst
+org: Harbor & Pine Outfitters
+location: Chicago, IL
+start: Jun 2023
+end: Present
+priority: 1
+tech: [Google Analytics, Microsoft Excel, SQL, Tableau, A/B testing, Mailchimp, email marketing, SEO, Google Ads,
+       customer segmentation]
+facts:
+  - text: "Ran 14 A/B tests on email subject lines and landing pages; winning variants lifted click-through rate from 2.1% to 3.4%."
+    confidence: confirmed
+    source: example
+  - text: "Built a weekly Tableau dashboard of campaign performance that 6 managers use."
+    confidence: confirmed
+    source: example
+  - text: "Managed a Google Ads budget of $120,000 a year and lowered cost per acquisition by 22%."
+    confidence: confirmed
+    source: example
+  - text: "Segmented 85,000 customers with SQL and Excel for 5 seasonal campaigns."
+    confidence: confirmed
+    source: example
+  - text: "Grew the email list from 40,000 to 58,000 subscribers in 12 months using Mailchimp."
+    confidence: confirmed
+    source: example
+  - text: "Wrote SEO briefs for 30 product pages; organic sessions measured in Google Analytics rose 35% year over year."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Ran 14 A/B tests on email subject lines and landing pages, lifting click-through rate from 2.1% to 3.4%."
+  - "Managed a $120,000 annual Google Ads budget and lowered cost per acquisition by 22%."

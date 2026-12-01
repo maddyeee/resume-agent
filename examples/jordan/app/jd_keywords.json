@@ -1,0 +1,116 @@
+{
+  "company": "Cedar Valley Medical Center",
+  "title": "Registered Nurse, Medical-Surgical",
+  "title_core": "Registered Nurse",
+  "location": "Flagstaff, AZ",
+  "keywords": [
+    {
+      "term": "Registered Nurse (RN) license",
+      "importance": "required",
+      "category": "certification",
+      "aliases": [
+        "RN license",
+        "RN"
+      ]
+    },
+    {
+      "term": "BLS",
+      "importance": "required",
+      "category": "certification",
+      "aliases": []
+    },
+    {
+      "term": "ACLS",
+      "importance": "required",
+      "category": "certification",
+      "aliases": []
+    },
+    {
+      "term": "BSN",
+      "importance": "required",
+      "category": "certification",
+      "aliases": [
+        "Bachelor of Science in Nursing"
+      ]
+    },
+    {
+      "term": "medical-surgical",
+      "importance": "required",
+      "category": "domain",
+      "aliases": [
+        "med-surg"
+      ]
+    },
+    {
+      "term": "Epic",
+      "importance": "required",
+      "category": "tool",
+      "aliases": []
+    },
+    {
+      "term": "direct patient care",
+      "importance": "required",
+      "category": "domain",
+      "aliases": []
+    },
+    {
+      "term": "post-surgical",
+      "importance": "required",
+      "category": "domain",
+      "aliases": []
+    },
+    {
+      "term": "IV therapy",
+      "importance": "required",
+      "category": "methodology",
+      "aliases": []
+    },
+    {
+      "term": "wound care",
+      "importance": "required",
+      "category": "methodology",
+      "aliases": []
+    },
+    {
+      "term": "telemetry",
+      "importance": "preferred",
+      "category": "domain",
+      "aliases": []
+    },
+    {
+      "term": "patient education",
+      "importance": "preferred",
+      "category": "methodology",
+      "aliases": []
+    },
+    {
+      "term": "PCCN",
+      "importance": "nice",
+      "category": "certification",
+      "aliases": []
+    },
+    {
+      "term": "charge nurse",
+      "importance": "nice",
+      "category": "domain",
+      "aliases": []
+    }
+  ],
+  "responsibilities": [
+    "provide direct patient care for post-surgical patients",
+    "perform assessments and administer medications",
+    "monitor patients on telemetry",
+    "give patient education before discharge",
+    "document care in Epic",
+    "precept new graduate nurses"
+  ],
+  "education": {
+    "degree_levels": [
+      "Bachelor"
+    ],
+    "fields": [
+      "Nursing"
+    ]
+  },
+  "years_experience_min": 2
+}

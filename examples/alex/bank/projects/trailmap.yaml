@@ -1,0 +1,20 @@
+id: trailmap
+kind: project
+title: "TrailMap: Offline Hiking Maps"
+org: Personal project
+date_label: "2023"
+priority: 1
+tech: [Go, SQLite, gRPC, Docker, GitHub]
+facts:
+  - text: "Wrote a map tile server in Go that reads tiles from SQLite, with a median response time of 12 ms."
+    confidence: confirmed
+    source: example
+  - text: "Exposed route search over gRPC and packaged the server as a Docker image."
+    confidence: confirmed
+    source: example
+  - text: "Open-sourced on GitHub, where it has 300+ stars."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Wrote a map tile server in Go that reads tiles from SQLite, with a median response time of 12 ms."
+  - "Exposed route search over gRPC, packaged the server as a Docker image, and open-sourced it on GitHub (300+ stars)."

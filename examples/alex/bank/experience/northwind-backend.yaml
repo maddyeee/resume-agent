@@ -1,0 +1,41 @@
+id: northwind-backend
+kind: experience
+title: Backend Engineer
+title_variants: [Software Engineer]
+org: Northwind Logistics
+location: Portland, OR
+start: Jul 2022
+end: Present
+priority: 1
+tech: [Python, Django, PostgreSQL, Redis, Docker, Kubernetes, REST APIs, GitHub Actions, CI/CD, unit testing, pytest,
+       Celery, AWS, Amazon S3, SQL, code review, Linux, Git]
+tech_unverified: [Kafka]
+facts:
+  - text: "Built and maintained REST APIs in Python and Django for a shipment-tracking platform with 40+ carrier integrations."
+    confidence: confirmed
+    source: example
+  - text: "Cut p95 API latency from 820 ms to 310 ms by adding Redis caching and rewriting 12 slow PostgreSQL queries."
+    confidence: confirmed
+    source: example
+  - text: "Moved 9 services from virtual machines to Docker containers on Kubernetes."
+    confidence: confirmed
+    source: example
+  - text: "Set up CI/CD with GitHub Actions; the suite of 1,400 unit tests written with pytest runs in 6 minutes."
+    confidence: confirmed
+    source: example
+  - text: "Wrote a nightly Celery job that reconciles 250,000 shipment records against carrier feeds and stores reports in Amazon S3."
+    confidence: confirmed
+    source: example
+  - text: "Reviewed code for a team of 5 engineers and mentored 2 interns."
+    confidence: consistent
+    source: example
+  - text: "Reduced cloud spend by 18% by resizing instances."
+    confidence: unverified
+    source: example
+bullets:
+  - "Built REST APIs in Python and Django for a shipment-tracking platform with 40+ carrier integrations."
+  - "Cut p95 API latency from 820 ms to 310 ms with Redis caching and rewrites of 12 slow PostgreSQL queries."
+  - "Moved 9 services from virtual machines to Docker containers on Kubernetes."
+  - "Set up CI/CD with GitHub Actions; 1,400 unit tests run in 6 minutes."
+interview_risks:
+  - "Be ready to explain which 12 queries were slow and why."

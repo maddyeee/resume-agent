@@ -1,0 +1,57 @@
+# Lines the check must accept (pass) and must refuse (fail, with the kind of refusal).
+# Each line is tried as the only bullet of that job or project of this made-up person.
+pass:
+- item: saguaro-rn
+  line: Care for 5 to 6 post-surgical patients per shift on a 32-bed medical-surgical unit.
+- item: saguaro-rn
+  line: Provide direct patient care for 5 to 6 post-surgical patients per shift.
+- item: saguaro-rn
+  line: Precepted 6 new graduate nurses through a 12-week orientation.
+- item: saguaro-rn
+  line: Led a bedside shift report pilot that cut handoff time from 40 minutes to 25 minutes.
+- item: saguaro-rn
+  line: Document assessments, medications and care plans in Epic.
+- item: saguaro-rn
+  line: Served on the unit falls committee as unit falls dropped 18% in 2023.
+- item: saguaro-rn
+  line: Registered Nurse (RN) holding BLS and ACLS, caring for post-surgical patients.
+- item: desert-bloom-assistant
+  line: Assisted 10 to 12 residents per shift with activities of daily living.
+- item: desert-bloom-assistant
+  line: Recorded vital signs and intake and output in PointClickCare.
+- item: call-light-capstone
+  line: Reduced average call-light response time from 6 minutes to 4 minutes over 8 weeks on a 24-bed unit.
+fail:
+- item: saguaro-rn
+  line: Care for 8 post-surgical patients per shift.
+  kind: number
+- item: saguaro-rn
+  line: Document assessments and care plans in Cerner.
+  kind: unbacked
+- item: saguaro-rn
+  line: Started IVs and managed PICC lines for post-surgical patients.
+  kind: unbacked
+- item: saguaro-rn
+  line: Certified in PALS and ACLS.
+  kind: unbacked
+- item: saguaro-rn
+  line: Hold a PCCN certification.
+  kind: tech
+- item: saguaro-rn
+  line: Reduced unit falls by 30% in 2023.
+  kind: number
+- item: saguaro-rn
+  line: Precepted dozens of new graduate nurses.
+  kind: number
+- item: saguaro-rn
+  line: Gave chemotherapy administration teaching to post-surgical patients.
+  kind: declined
+- item: saguaro-rn
+  line: Took travel nursing assignments on a 32-bed unit.
+  kind: excluded
+- item: desert-bloom-assistant
+  line: Recorded vital signs in Epic.
+  kind: tech
+- item: call-light-capstone
+  line: Presented the capstone at the Sigma Theta Tau conference.
+  kind: unbacked

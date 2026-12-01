@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block body %}
+{% set in_play = rows|selectattr('status', 'in', ['applied', 'contacted', 'replied', 'interviewing', 'offer'])|list %}
+<div class="pagehead">
+  <div><h1>Applications</h1>
+    <p class="sub">{% if rows %}{{ rows|length }} tracked{% if needs %} · {{ needs|length }} waiting for you{% endif %}{% else %}Paste a posting to get a tailored resume, contacts and drafts.{% endif %}</p></div>
+</div>
+
+{% if rows %}
+{# Tiles double as filters for the board below. #}
+<div class="tiles">
+  {% for n, label, h, f in [(rows|length, 'tracked', 255, 'all'), (needs|length, 'need you', 32, 'needs'),
+                            (rows|selectattr('passed')|list|length, 'at target score', 150, 'passed'),
+                            (in_play|length, 'applied', 205, 'sent'), (followups|length, 'follow-ups due', 335, 'due')] %}
+  <button type="button" class="tile tone" style="--h:{{ h }};--i:{{ loop.index0 }}" data-filter="{{ f }}" title="Show these on the board"><b data-count="{{ n }}">{{ n }}</b><span>{{ label }}</span></button>
+  {% endfor %}
+</div>
+{% endif %}
+
+{# One shelf for everything that waits on you: questions, go/skip decisions, and follow-ups that are due. #}
+{% if needs or followups or unplaced %}
+<div class="sectionhead"><h2>Waiting for you <span class="badge">{{ needs|length + followups|length + (1 if unplaced else 0) }}</span></h2></div>
+<div class="shelf">
+  {% if unplaced %}
+  <div class="ask tone" style="--h:265">
+    <span class="kind">From your resume</span>
+    <a class="t" href="{{ url_for('setup_page') }}#skills">{{ unplaced|length }} skill{{ 's' if unplaced|length != 1 }} not tied to a job yet</a>
+    <span class="small">{{ unplaced[:5]|join(', ') }}{{ '…' if unplaced|length > 5 }}</span>
+    <span class="what">They stay off every resume until you say where you used them.</span>
+    <div class="foot"><span></span><a class="btn" href="{{ url_for('setup_page') }}#skills">Place them →</a></div>
+  </div>
+  {% endif %}
+  {% for n in needs %}
+  <div class="ask tone" style="--h:{{ n.company|hue }};--i:{{ loop.index0 }}">
+    <span class="kind">Needs you</span>
+    <a class="t" href="{{ url_for('app_page', aid=n.id) }}">{{ n.role }}</a>
+    <span class="small">{{ n.company }}</span>
+    <span class="what">{{ n.what|capitalize }}</span>
+    <div class="foot"><span>{% if n.verdict %}<span class="pill {{ 'ok' if n.verdict == 'strong' else 'bad' if n.verdict == 'weak' else 'warn' }}">{{ n.verdict }} fit</span> <span class="small">ceiling {{ n.ceiling }}</span>{% endif %}</span>
+      <a class="btn" href="{{ url_for('app_page', aid=n.id) }}">{{ 'Answer' if n.kind == 'answers' else 'Decide' }} →</a></div>
+  </div>
+  {% endfor %}
+  {% for f in followups %}
+  <div class="ask tone" style="--h:{{ f.company|hue }};--i:{{ needs|length + loop.index0 }}">
+    <span class="kind">Follow-up due</span>
+    <a class="t" href="{{ url_for('app_page', aid=f.id) }}">{{ f.role }}</a>
+    <span class="small">{{ f.company }} · <span class="status s-{{ f.status }}">{{ f.status }}</span></span>
+    <span class="what">Due {{ f.due|shortdate }}{% if f.contacts %} · {{ f.contacts|join(', ') }}{% endif %}</span>
+    <div class="foot"><span>{% if f.posting == 'closed' %}<span class="pill bad" title="The posting has come down. Open the application to decide.">posting closed</span>{% endif %}</span>
+      <form method="post" action="{{ url_for('app_action', aid=f.id) }}"><input type="hidden" name="_token" value="{{ token }}">
+        <input type="hidden" name="action" value="followup"><button>Draft follow-up</button></form></div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if rows %}
+<div class="toolbar">
+  <div class="filters" id="filters">
+    <button type="button" class="on" data-filter="all">All<span class="count">{{ cards|length }}</span></button>
+    {% for g, name in groups if counts[g] %}<button type="button" data-filter="{{ g }}">{{ name }}<span class="count">{{ counts[g] }}</span></button>{% endfor %}
+  </div>
+  <div class="seg" id="viewseg" role="tablist" aria-label="View"><i class="thumb"></i>
+    <button type="button" role="tab" data-view="board" class="on">Board</button>
+    <button type="button" role="tab" data-view="lanes">Pipeline</button></div>
+</div>
+
+<div class="board" id="board">
+  <article class="pin new" style="--i:0"><a class="pin-media" href="{{ url_for('new_form') }}"><span class="plus">+</span><span><span class="strong">New application</span><br><span class="small">Paste a posting</span></span></a></article>
+  {% for c in cards %}
+  {% set tags = [c.group, 'passed' if c.passed else '', 'due' if c.followup_due and c.followup_due <= today else ''] %}
+  <article class="pin tone {{ 'live' if c.running }}" style="--h:{{ c.hue }};--i:{{ loop.index }}" data-tags="{{ tags|join(' ')|trim }}"
+           data-text="{{ (c.role ~ ' ' ~ c.company ~ ' ' ~ c.status)|lower }}">
+    <a class="pin-media" href="{{ url_for('app_page', aid=c.id) }}" style="view-transition-name:{{ c.id|ident }}" aria-label="Open {{ c.role or 'application' }}">
+      {% if c.score is not none %}<span class="pin-score {{ 'ok' if c.passed }}">{{ c.score }}</span>{% endif %}
+      {% if c.thumb %}<img loading="lazy" src="{{ url_for('app_thumb', aid=c.id) }}?v={{ c.thumb }}" alt="">
+      {% else %}<div class="pin-state"><i></i><i></i><i></i><i></i><b>{{ c.what or c.status|capitalize }}</b></div>{% endif %}
+      <span class="pin-open"><span>Open →</span></span>
+    </a>
+    <div class="pin-body">
+      <a class="pin-title" href="{{ url_for('app_page', aid=c.id) }}">{{ c.role or 'Analyzing…' }}</a>
+      <div class="pin-meta"><span class="avatar">{{ (c.company or '?')[:1]|upper }}</span><span class="grow">{{ c.company or c.id }}</span><span class="small">{{ c.created|shortdate }}</span></div>
+      <div class="pin-foot">
+        <form method="post" action="{{ url_for('app_action', aid=c.id) }}" class="statusform s-{{ c.status }}"><input type="hidden" name="_token" value="{{ token }}">
+          <input type="hidden" name="action" value="status"><input type="hidden" name="back" value="dashboard">
+          <select name="status" aria-label="Status of {{ c.role }}" data-autosubmit>{% for s in statuses %}<option {{ 'selected' if s == c.status }}>{{ s }}</option>{% endfor %}</select></form>
+        {% if c.thumb and c.what %}<span class="pill warn">{{ c.what }}</span>{% endif %}
+        {% if c.followup_due %}<span class="pill {{ 'warn' if c.followup_due <= today }}" title="Follow-up due {{ c.followup_due }}">↻ {{ c.followup_due|shortdate }}</span>{% endif %}
+        {% if c.posting == 'closed' %}<span class="pill bad">posting closed</span>{% endif %}
+        {% if c.contacts %}<span class="pill" title="{{ c.contacts|map(attribute='name')|join(', ') }}">{{ c.contacts|length }} contacted</span>{% endif %}
+        {% if c.link %}<a class="pill" href="{{ c.link }}" target="_blank" rel="noopener" title="Open posting">posting ↗</a>{% endif %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+<p class="noresults" id="noresults" hidden>Nothing matches. <a href="#" data-filter="all">Show everything</a></p>
+
+{# Pipeline: the same applications by status. Drag a card to another column to change its status. #}
+<div class="lanes" id="lanes" hidden data-submitted="{{ submitted|join(' ') }}">
+  {% for s in statuses if s not in ('withdrawn', 'skipped') or cards|selectattr('status', 'equalto', s)|list %}
+  {% set mine = cards|selectattr('status', 'equalto', s)|list %}
+  <section class="lane" data-status="{{ s }}" style="--i:{{ loop.index0 }}">
+    <h3>{{ s }} <span>{{ mine|length }}</span></h3>
+    {% for c in mine %}
+    <a class="mini tone" style="--h:{{ c.hue }}" href="{{ url_for('app_page', aid=c.id) }}" draggable="true" data-id="{{ c.id }}" data-status="{{ c.status }}"
+       data-role="{{ c.role }}" data-action="{{ url_for('app_action', aid=c.id) }}">
+      <b>{{ c.role or 'Analyzing…' }}</b><span><span>{{ c.company }}</span>{% if c.score is not none %}<span>{{ c.score }}</span>{% endif %}</span></a>
+    {% endfor %}
+    {% if not mine %}<p class="hint">Drop here</p>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+<form method="post" id="laneform" hidden><input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="status">
+  <input type="hidden" name="back" value="dashboard"><input type="hidden" name="status"></form>
+{% else %}
+<section class="card"><div class="empty"><p>No applications yet.</p><a class="btn" href="{{ url_for('new_form') }}">Add your first posting</a></div></section>
+{% endif %}
+
+{% if radar %}
+<div class="sectionhead"><h2>Skill gaps</h2><a class="small" href="{{ url_for('gaps_page') }}">Plan a project →</a></div>
+<section class="card">
+  <div class="chips">{% for r in radar %}<span class="pill {{ 'bad' if r.required_in }}" style="animation-delay:{{ loop.index0 * 40 }}ms">{{ r.term }}<span class="count">{{ r.apps|length }}</span></span>{% endfor %}</div>
+  <p class="muted small" style="margin:14px 0 0">Asked for by your postings but not backed by your bank. Red means required somewhere; the number is how many postings.</p>
+</section>
+{% endif %}
+{% endblock %}

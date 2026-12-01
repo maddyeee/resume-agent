@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Settings · Resume Agent{% endblock %}
+{% block body %}
+{% set failed = checks|rejectattr('ok')|list %}
+<div class="pagehead"><div>
+  <h1>Settings</h1>
+  <p class="sub">Your choices are kept in <code>config.local.yaml</code> on this computer. Updating the app never changes them.</p>
+</div></div>
+
+<form method="post" action="{{ url_for('settings_save') }}" class="card">
+  <input type="hidden" name="_token" value="{{ token }}">
+  <fieldset class="sizes">
+    <legend>Resume layout</legend>
+    <label class="size"><input type="radio" name="layout" value="student" {{ 'checked' if layout_now != 'experienced' }}>
+      <span><span class="strong">Education first</span><span class="muted small">Summary, Education, Experience, Projects, Skills.</span></span></label>
+    <label class="size"><input type="radio" name="layout" value="experienced" {{ 'checked' if layout_now == 'experienced' }}>
+      <span><span class="strong">Experience first</span><span class="muted small">Summary, Experience, Projects, Education, Skills.</span></span></label>
+  </fieldset>
+
+  <div class="row" style="margin-top:8px">
+    <div><label for="tailor_model">Model that writes the resume</label>
+      <select id="tailor_model" name="tailor_model">{% for key, label in models %}<option value="{{ key }}" {{ 'selected' if key == model_now }}>{{ label }}</option>{% endfor %}</select></div>
+    <div style="flex:0 0 30%"><label for="target_score">Score to aim for</label>
+      <input type="text" id="target_score" name="target_score" value="{{ cfg.target_score }}"></div>
+  </div>
+
+  <label>Extra vocabulary for your field</label>
+  <p class="muted small" style="margin-top:0">Not needed for most fields: the app learns your terms from your own bank and postings. A pack only adds the many names one thing goes by in a specialised field.</p>
+  {% for p in packs %}
+  <label class="choice"><input type="checkbox" name="packs" value="{{ p }}" {{ 'checked' if p in on }}> {{ p|capitalize }}</label>
+  {% else %}<span class="muted small">No packs installed.</span>{% endfor %}
+  <div><button style="margin-top:18px">Save settings</button></div>
+</form>
+
+<div class="two">
+  <section class="card">
+    <div class="cardhead"><h2>This computer</h2><span class="pill {{ 'bad' if failed else 'ok' }}">{{ failed|length ~ ' to fix' if failed else 'ready' }}</span></div>
+    <ul class="checks">{% for c in checks %}<li class="{{ 'ok' if c.ok else 'no' }}"><span class="mark">{{ '✓' if c.ok else '!' }}</span>
+      <div><span class="strong">{{ c.label }}</span>{% if c.detail %} <span class="muted small">{{ c.detail }}</span>{% endif %}{% if not c.ok %}<div class="small">{{ c.fix }}</div>{% endif %}</div></li>{% endfor %}</ul>
+    <a class="btn secondary small" href="{{ url_for('setup_page') }}" style="margin-top:12px">Open setup</a>
+  </section>
+  <section class="card">
+    <h2>Your data</h2>
+    <p class="muted small">Your bank and your applications live in the <code>bank/</code> and <code>applications/</code> folders here and are never uploaded anywhere by this app. Download a copy for a backup or to move to another computer.</p>
+    <a class="btn secondary" href="{{ url_for('export_zip') }}">Download my data (.zip)</a>
+    <p class="muted small" style="margin:14px 0 0">Updating the app never changes your data or settings: the README's "Updating" section has the two ways to do it.</p>
+  </section>
+</div>
+{% endblock %}

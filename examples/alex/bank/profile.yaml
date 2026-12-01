@@ -1,0 +1,23 @@
+name: Alex Rivera
+location: Portland, OR
+phone: (555) 010-0142
+email: alex.rivera@example.com
+linkedin: linkedin.com/in/alex-rivera-example
+github: github.com/alexrivera-example
+years_experience: 3
+target_roles: [Backend Engineer, Software Engineer]
+resources: "Personal laptop; AWS free tier; GitHub Actions free minutes."
+facts:
+  - text: "3 years of backend engineering at Northwind Logistics, after a summer internship at Brightlane Labs."
+    confidence: confirmed
+    source: example
+education:
+  - id: lakeview-bs
+    degree: B.S. in Computer Science
+    level: Bachelor
+    field: Computer Science
+    school: Lakeview State University
+    location: Salem, OR
+    gpa: "3.6"
+    end: May 2022
+    coursework_pool: [Distributed Systems, Databases, Operating Systems, Algorithms]

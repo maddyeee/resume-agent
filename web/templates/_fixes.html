@@ -1,0 +1,48 @@
+{% if rep.truth_violations %}
+<section class="card"><h2 class="err">Not backed by your bank</h2>
+  <p class="muted small">These lines say something your bank doesn't. Reword them, or, if it is true, say where you did it and it joins your bank.</p>
+  <ul class="projrows">{% for v in rep.truth_violations %}
+    {% set at = v.where.split('[')[1].split(']')[0] if '[' in v.where and not v.where.startswith('skills') else '' %}
+    <li><div>{{ v.detail }} <span class="muted small">({{ v.where }})</span></div>
+      {% if v.term and v.kind in ('tech', 'unbacked', 'skill') and items %}
+      <form method="post" action="{{ url_for('app_action', aid=aid) }}" class="btnrow" style="align-items:center"><input type="hidden" name="_token" value="{{ token }}">
+        <input type="hidden" name="action" value="add_term"><input type="hidden" name="term" value="{{ v.term }}">
+        <span class="muted small">True?</span>
+        <select name="item" class="smallselect" aria-label="Where you used {{ v.term }}"><option value="">Where did you use it?</option>
+          {% for iid, it in items.items() %}<option value="{{ iid }}" {{ 'selected' if iid == at }}>{{ it.title }}</option>{% endfor %}</select>
+        <button class="secondary small">Add “{{ v.term }}” to my bank</button></form>
+      {% endif %}</li>
+  {% endfor %}</ul>
+</section>
+{% endif %}
+{% set pr = rep.projects %}
+{% if pr and pr.rows %}
+<section class="card"><div class="cardhead"><h2>Projects on this page</h2>
+    <span class="pill {{ 'ok' if rep.gates.projects else 'bad' }}">{{ pr.rows|length }} of at most {{ pr.limits.max }}</span></div>
+  <p class="muted small">Projects are here to add what your jobs can't show. Each carries {{ pr.limits.bullets_min }} to {{ pr.limits.bullets_max }} bullets: what you built, then the result.</p>
+  <ul class="projrows">
+    {% for r in pr.rows %}
+    <li><div><span class="strong">{{ r.title }}</span> <span class="muted small">· {{ r.bullets }} bullet{{ 's' if r.bullets != 1 }}</span></div>
+      <div class="small">{% if r.adds %}<span class="muted">Adds</span> {{ r.adds|join(', ') }}{% else %}<span class="warn">Adds nothing for this posting that your experience doesn't already show.</span>{% endif %}</div>
+      {% if r.thin %}<div class="small muted">Your bank has one fact for this project, so it can carry one bullet. Add what the result was on the <a href="{{ url_for('bank_page') }}#{{ r.id }}">Bank page</a> and the next tailor run can give it a second.</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if pr.bench %}<p class="muted small" style="margin-bottom:0">Not on the page, would add: {% for b in pr.bench %}{{ b.title or b.id }} ({{ b.would_add[:4]|join(', ') }}){{ '; ' if not loop.last }}{% endfor %}</p>{% endif %}
+</section>
+{% endif %}
+{% set plain_fixes = [] %}{% for f in rep.fixes if not f.startswith('GATE truth') and not f.startswith('NOTE ') %}{% set _ = plain_fixes.append(f) %}{% endfor %}
+{% if plain_fixes or rep.ceiling.blocked_keywords %}
+<div class="two">
+  {% if plain_fixes %}<section class="card"><h2>Remaining fixes</h2><ol class="fixes">{% for f in plain_fixes[:8] %}<li>{{ f }}</li>{% endfor %}</ol></section>{% endif %}
+  {% if rep.ceiling.blocked_keywords %}<section class="card"><h2>Left off on purpose</h2>
+    <p class="muted small">The posting asks for these, but your bank can't back them, so they stay off the resume.</p>
+    <div class="chips">{% for b in rep.ceiling.blocked_keywords %}<span class="pill {{ 'bad' if b.importance == 'required' }}">{{ b.term }}<span class="count">{{ b.importance }} · {{ b.bank_status }}</span></span>{% endfor %}</div>
+    {% for b in rep.ceiling.blocked_keywords if b.bank_status == 'declined' %}
+    <form method="post" action="{{ url_for('app_action', aid=aid) }}" class="reask"><input type="hidden" name="_token" value="{{ token }}">
+      <input type="hidden" name="action" value="ask_me"><input type="hidden" name="keyword" value="{{ b.term }}">
+      <span class="muted small">You said no to “{{ b.term }}” earlier.</span> <button class="secondary small">Ask me again</button></form>
+    {% endfor %}
+  </section>{% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,17 @@
+name: Sam Okafor
+location: Chicago, IL
+phone: (555) 010-0177
+email: sam.okafor@example.com
+linkedin: linkedin.com/in/sam-okafor-example
+years_experience: 2
+target_roles: [Marketing Analyst, Growth Marketing Associate]
+resources: "Google Analytics demo account; free Mailchimp plan."
+education:
+  - id: eastfield-ba
+    degree: B.A. in Communications
+    level: Bachelor
+    field: Communications
+    school: Eastfield College
+    location: Evanston, IL
+    end: May 2023
+    coursework_pool: [Marketing Research, Statistics, Consumer Behavior, Media Writing]

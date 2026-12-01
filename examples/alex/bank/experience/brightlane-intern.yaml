@@ -1,0 +1,18 @@
+id: brightlane-intern
+kind: experience
+title: Software Engineering Intern
+org: Brightlane Labs
+location: Seattle, WA
+start: Jun 2021
+end: Aug 2021
+priority: 2
+tech: [JavaScript, React, Node.js, Jest, Git]
+facts:
+  - text: "Built 4 React components for an internal analytics dashboard used by 30 analysts."
+    confidence: confirmed
+    source: example
+  - text: "Wrote Jest tests that raised component test coverage from 55% to 85%."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Built 4 React components for an internal analytics dashboard used by 30 analysts and raised component test coverage from 55% to 85% with Jest."

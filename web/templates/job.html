@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="pagehead">
+  <div><h1>{{ job.stage|replace('_', ' ')|capitalize }}</h1><p class="sub">{{ job.prompt[:160] }}</p></div>
+  <span class="pill {{ 'ok' if job.status == 'done' else 'bad' if job.status == 'error' else 'warn is-live' }}">{% if job.active %}<i class="live-dot"></i>{% endif %}{{ job.status }}</span>
+</div>
+<section class="card"><h2>Activity</h2>
+<div class="log" {% if job.active %}data-stream="{{ url_for('job_stream', jid=job.id, since=job.log|length) }}"{% endif %}>{{ job.log|join('\n') }}
+</div></section>
+{% if job.result %}<section class="card"><h2>Result</h2><pre class="md">{{ job.result }}</pre></section>{% endif %}
+{% if job.error %}<section class="card err">{{ job.error }}</section>{% endif %}
+{% if job.stage == 'add_project' and not job.active %}<a class="btn secondary" href="{{ url_for('bank_page') }}">Back to bank</a>{% endif %}
+{% if job.stage == 'gap_spec' and not job.active %}<a class="btn secondary" href="{{ url_for('gaps_page') }}">Back to skill gaps</a>{% endif %}
+{% endblock %}

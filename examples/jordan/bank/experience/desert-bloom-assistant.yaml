@@ -1,0 +1,19 @@
+id: desert-bloom-assistant
+kind: experience
+title: Nursing Assistant
+org: Desert Bloom Care Center
+location: Tucson, AZ
+start: Aug 2019
+end: May 2021
+priority: 2
+tech: [PointClickCare]
+facts:
+  - text: "Assisted 10 to 12 residents per shift with activities of daily living."
+    confidence: confirmed
+    source: example
+  - text: "Recorded vital signs and intake and output in PointClickCare."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Assisted 10 to 12 residents per shift with activities of daily living"
+  - "Recorded vital signs and intake and output in PointClickCare"

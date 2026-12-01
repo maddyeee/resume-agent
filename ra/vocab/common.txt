@@ -1,0 +1,148 @@
+# Names that mean the same thing, in any field.  Format:  category: Canonical | other name | other name
+#
+# This file only says "these are one thing". It is used so a posting that says "K8s" matches a bank that
+# says "Kubernetes", and so the check treats both spellings alike. Whether a resume may name something is
+# never decided here: that depends on the person's own bank.
+#
+# Categories: lang, tool, std (a standard, protocol or regulation), method, cert (a certification), domain.
+# A name with a capital letter that is also an ordinary word (React, Excel, Go) only matches when capitalised.
+# Field vocabularies live in packs/ and are switched on in config (vocab.packs).
+
+# ---------- languages ----------
+lang: JavaScript | JS
+lang: TypeScript | TS
+lang: C++ | CPP
+lang: C# | C Sharp | CSharp
+lang: Python
+lang: Java
+lang: Go | Golang
+lang: Rust
+lang: Ruby
+lang: PHP
+lang: Swift
+lang: Kotlin
+lang: R
+lang: SQL
+lang: HTML | HTML5
+lang: CSS | CSS3
+lang: Bash | shell scripting | shell scripts
+
+# ---------- software and cloud ----------
+tool: Kubernetes | K8s
+tool: Docker
+tool: PostgreSQL | Postgres
+tool: MySQL
+tool: MongoDB | Mongo
+tool: Redis
+tool: Apache Kafka | Kafka
+tool: Apache Spark | Spark | PySpark
+tool: Apache Airflow | Airflow
+tool: Node.js | NodeJS | Node
+tool: React | React.js | ReactJS
+tool: Vue.js | Vue | VueJS
+tool: Angular | AngularJS
+tool: .NET | dotnet | ASP.NET
+tool: Django
+tool: Flask
+tool: Spring Boot | Spring
+tool: Amazon Web Services | AWS
+tool: Google Cloud Platform | GCP | Google Cloud
+tool: Microsoft Azure | Azure
+tool: Amazon S3 | S3
+tool: Amazon EC2 | EC2
+tool: AWS Lambda | Lambda
+tool: Terraform
+tool: Jenkins
+tool: GitHub Actions
+tool: Git
+tool: GitHub
+tool: GitLab
+tool: Jira
+tool: Confluence
+tool: Linux | Unix | Unix/Linux
+tool: pandas
+tool: NumPy
+tool: scikit-learn | sklearn
+tool: TensorFlow
+tool: PyTorch
+tool: Jupyter | Jupyter Notebook | Jupyter notebooks
+tool: Snowflake
+tool: BigQuery | Google BigQuery
+tool: dbt
+tool: Tableau
+tool: Power BI | PowerBI
+tool: Looker | Looker Studio
+
+# ---------- office, marketing, design, sales ----------
+tool: Microsoft Excel | Excel | MS Excel
+tool: Microsoft PowerPoint | PowerPoint
+tool: Microsoft Word | MS Word
+tool: Google Sheets
+tool: Google Analytics | GA4
+tool: Google Ads | AdWords
+tool: Meta Ads | Facebook Ads
+tool: HubSpot
+tool: Salesforce | SFDC
+tool: Mailchimp
+tool: Figma
+tool: Adobe Photoshop | Photoshop
+tool: Adobe Illustrator | Illustrator
+tool: Canva
+tool: Slack
+tool: Asana
+tool: Trello
+tool: QuickBooks
+tool: SAP
+tool: Workday
+tool: Epic | Epic EHR
+
+# ---------- methods ----------
+method: CI/CD | continuous integration | continuous delivery | continuous deployment
+method: test-driven development | TDD
+method: object-oriented programming | OOP | object-oriented design
+method: machine learning | ML
+method: natural language processing | NLP
+method: A/B testing | AB testing | A/B tests | split testing
+method: search engine optimization | SEO
+method: search engine marketing | SEM
+method: Agile | agile development | agile methodology
+method: Scrum
+method: Kanban
+method: Six Sigma | Lean Six Sigma
+method: unit testing | unit tests
+method: code review | code reviews
+method: user research
+method: financial modeling | financial modelling
+
+# ---------- standards and regulations ----------
+std: REST | REST API | REST APIs | RESTful | RESTful APIs
+std: GraphQL
+std: gRPC
+std: OAuth | OAuth 2.0 | OAuth2
+std: HIPAA
+std: GDPR
+std: SOC 2 | SOC2
+std: ISO 27001
+std: ISO 9001
+std: GAAP
+std: PCI DSS | PCI-DSS
+
+# ---------- certifications ----------
+cert: PMP | Project Management Professional
+cert: CPA | Certified Public Accountant
+cert: CFA | Chartered Financial Analyst
+cert: AWS Certified Solutions Architect
+cert: Certified ScrumMaster | CSM
+cert: Registered Nurse | RN
+cert: BLS | Basic Life Support
+cert: ACLS | Advanced Cardiac Life Support
+
+# ---------- broad areas (used only to notice keywords in a posting) ----------
+domain: customer relationship management | CRM
+domain: electronic health records | EHR | EMR
+domain: user experience | UX
+domain: user interface | UI
+domain: artificial intelligence | AI
+domain: business intelligence | BI
+domain: key performance indicators | KPIs | KPI
+domain: return on investment | ROI

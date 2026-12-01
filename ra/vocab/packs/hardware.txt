@@ -1,0 +1,182 @@
+# Chip design and verification vocabulary (optional pack; switch on with vocab.packs: [hardware]).
+# Format:  category: Canonical | other name | other name
+# Like every vocabulary file, it only says which names are one thing; see ra/vocab/common.txt.
+
+# ---------- languages ----------
+lang: SystemVerilog | SV | System Verilog
+lang: Verilog
+lang: VHDL
+lang: C/C++ | C++ | C and C++ | C, C++
+lang: Python | Python3
+lang: Perl
+lang: Tcl | TCL
+lang: Shell scripting | Bash | Unix shell | shell scripts
+lang: Makefile
+lang: SystemC
+lang: Verilog-A
+lang: ARM assembly | assembly language
+lang: CUDA
+lang: Java
+lang: JavaScript
+lang: Rust
+lang: Golang
+lang: MATLAB
+
+# ---------- methodologies ----------
+method: UVM | Universal Verification Methodology
+method: UVM RAL | RAL | register abstraction layer | UVM register model | register model
+method: OVM
+method: SVA | SystemVerilog Assertions | SystemVerilog assertion | concurrent assertions
+method: formal verification | formal property checking | formal analysis | model checking | formal methods | property checking
+method: constrained-random verification | constrained-random | constrained random | CRV | constrained-random stimulus
+method: coverage-driven verification | CDV | coverage-driven
+method: functional coverage | covergroups | covergroup
+method: code coverage | line coverage | branch coverage | toggle coverage
+method: coverage closure
+method: directed testing | directed tests | directed test
+method: gate-level simulation | GLS | gate level simulation
+method: UPF | power-aware verification | low-power verification | CPF
+method: CDC | clock domain crossing | clock-domain crossing
+method: RDC | reset domain crossing
+method: lint | linting | RTL lint
+method: static timing analysis | STA
+method: logic synthesis | synthesis | RTL synthesis
+method: equivalence checking | LEC | logical equivalence checking
+method: emulation | hardware emulation | emulation platforms
+method: FPGA prototyping | FPGA-based prototyping | FPGA emulation
+method: post-silicon validation | post-silicon | silicon validation | silicon bring-up
+method: verification planning | test planning | test plan | test plans | verification plan | verification plans | testplan | testplans
+method: assertion-based verification | ABV
+method: transaction-level modeling | TLM | transaction level modeling
+method: DPI-C | DPI
+method: scoreboarding | scoreboard | scoreboards
+method: reference model | golden model | reference models
+method: regression automation | regression management | regressions | regression
+method: bare-metal tests | bare-metal | bare metal
+method: RTL design | RTL development | RTL coding
+method: RTL debug | RTL debugging | debugging RTL
+method: machine learning | ML | AI/ML
+
+# ---------- tools ----------
+tool: Synopsys VCS | VCS
+tool: Siemens Questa | Questa | QuestaSim | Questa Sim | Mentor Questa | Mentor QuestaSim
+tool: ModelSim
+tool: Cadence Xcelium | Xcelium | Incisive | NCSim
+tool: Verdi | Synopsys Verdi
+tool: Cadence SimVision | SimVision
+tool: Cadence JasperGold | JasperGold | Jasper
+tool: Synopsys VC Formal | VC Formal
+tool: Synopsys Design Compiler | Design Compiler | DC Shell | dc_shell
+tool: Synopsys PrimeTime | PrimeTime
+tool: Cadence Genus | Genus
+tool: Innovus | Cadence Innovus
+tool: ICC2 | IC Compiler II | IC Compiler
+tool: SpyGlass | Synopsys SpyGlass
+tool: Conformal | Cadence Conformal | Conformal LEC
+tool: Synopsys Formality | Formality
+tool: Synopsys ZeBu | ZeBu | Zebu
+tool: Siemens Veloce | Veloce | Mentor Veloce
+tool: Cadence Palladium | Palladium
+tool: Xilinx Vivado | Vivado
+tool: Intel Quartus | Quartus
+tool: Verilator
+tool: Icarus Verilog
+tool: SymbiYosys | Yosys
+tool: cocotb
+tool: pyuvm
+tool: LiteDRAM
+tool: Sentaurus TCAD | Sentaurus
+tool: Git | GitHub | GitLab
+tool: Jenkins
+tool: Perforce
+tool: gem5
+tool: Ramulator
+tool: DRAMSim | DRAMSim2 | DRAMSim3
+tool: Virtuoso | Cadence Virtuoso
+tool: Spectre | Cadence Spectre
+tool: HSPICE
+tool: SPICE
+tool: PyTorch
+tool: TensorFlow
+
+# ---------- protocols / standards ----------
+proto: AMBA | ARM AMBA
+proto: AXI | AXI3
+proto: AXI4 | AXI-4
+proto: AXI5 | AXI-5
+proto: AXI4-Lite | AXI-Lite
+proto: AXI4-Stream | AXI-Stream
+proto: ACE | ACE-Lite
+proto: AHB | AHB-Lite
+proto: APB
+proto: CHI | AMBA CHI | Coherent Hub Interface
+proto: CHI-B
+proto: CHI-E
+proto: I2C | I²C
+proto: I3C
+proto: SPI
+proto: UART
+proto: PCIe | PCI Express
+proto: CXL | Compute Express Link
+proto: USB
+proto: Ethernet
+proto: IEEE 802.3 | 802.3
+proto: 1000BASE-X
+proto: 1000BASE-T
+proto: PCS | physical coding sublayer
+proto: PAM5 | PAM-5 | 4D-PAM5
+proto: 8b/10b | 8B/10B | 8b10b
+proto: DDR4
+proto: DDR5
+proto: LPDDR4
+proto: LPDDR5
+proto: HBM | HBM3 | HBM2E
+proto: JEDEC
+proto: MIPI
+proto: UCIe
+proto: NVMe
+proto: JTAG
+proto: SerDes
+proto: PLL
+proto: DLL
+proto: CDR
+
+# ---------- domain concepts (swept from JDs, not truth-checked) ----------
+domain: cache coherency | cache coherence | coherency | coherence protocols | cache-coherent
+domain: multilevel caches | cache hierarchy | multi-level caches | caches | cache
+domain: memory controllers | memory controller | DRAM controller
+domain: interconnect | interconnects | NoC | network-on-chip
+domain: SoC integration | SoC-level integration
+domain: IP integration
+domain: SoC verification | SoC-level verification | SoC level verification
+domain: IP verification | IP-level verification | block-level verification | unit-level verification
+domain: pre-silicon verification | pre-silicon | presilicon
+domain: design verification | DV | ASIC verification | functional verification
+domain: tape-out | tapeout | tape out
+domain: computer architecture
+domain: microarchitecture | micro-architecture
+domain: CPU | CPUs | processor | processors
+domain: GPU | GPUs
+domain: compute subsystem | CSS
+domain: CPU clusters | CPU cluster
+domain: Linux | Unix | Unix/Linux
+domain: object-oriented programming | OOP | object-oriented | object oriented
+domain: FSM | finite state machine | finite-state machine | state machines
+domain: pipelining | pipelined
+domain: floating point | floating-point
+domain: async FIFO | asynchronous FIFO | FIFO
+domain: Gray code | Gray-code
+domain: ARM CPU models | CPU models
+domain: DRAM
+domain: TCAD
+domain: Neoverse
+domain: DSU | DynamIQ
+domain: firmware
+domain: embedded C | embedded software
+
+# ---------- generic concepts (never swept, never truth-checked) ----------
+concept: performance
+concept: latency
+concept: power efficiency | power
+concept: debug | debugging
+concept: automation

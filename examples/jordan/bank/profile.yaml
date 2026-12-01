@@ -1,0 +1,29 @@
+name: Jordan Ellis
+location: Tucson, AZ
+phone: (555) 010-0163
+email: jordan.ellis@example.com
+years_experience: 4
+target_roles: [Registered Nurse, Medical-Surgical Nurse]
+facts:
+  - text: "Registered Nurse with 4 years of medical-surgical experience."
+    confidence: confirmed
+    source: example
+  - text: "Conversational Spanish."
+    confidence: confirmed
+    source: example
+education:
+  - id: sonoran-bsn
+    degree: Bachelor of Science in Nursing (BSN)
+    level: Bachelor
+    field: Nursing
+    school: Sonoran State University
+    location: Tucson, AZ
+    gpa: "3.7"
+    end: May 2021
+certifications:
+  - name: Registered Nurse (RN)
+    issuer: Arizona State Board of Nursing
+  - name: BLS
+    issuer: American Heart Association
+  - name: ACLS
+    issuer: American Heart Association

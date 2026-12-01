@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Resume Agent{% endblock %}</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; document.documentElement.classList.add("js");</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='5' fill='%237c5cff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="mark">R</span><span class="brandname">Resume Agent</span></a>
+  <nav>
+    <a href="{{ url_for('dashboard') }}" class="{{ 'on' if request.endpoint in ('dashboard', 'app_page') }}">Applications</a>
+    <a href="{{ url_for('bank_page') }}" class="{{ 'on' if request.endpoint == 'bank_page' }}">Bank</a>
+    <a href="{{ url_for('gaps_page') }}" class="{{ 'on' if request.endpoint == 'gaps_page' }}">Skill gaps</a>
+    <a href="{{ url_for('insights_page') }}" class="{{ 'on' if request.endpoint == 'insights_page' }}">Insights</a>
+    <a href="{{ url_for('settings_page') }}" class="{{ 'on' if request.endpoint in ('settings_page', 'setup_page') }}">Settings</a>
+  </nav>
+  <div class="search" id="search">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <input type="search" id="q" placeholder="Search applications and pages" autocomplete="off" spellcheck="false" aria-label="Search applications and pages"
+           role="combobox" aria-expanded="false" aria-controls="q-results">
+    <kbd>/</kbd>
+    <div class="results" id="q-results" role="listbox" hidden></div>
+  </div>
+  <div class="right">
+    <span id="runstate" class="{{ 'is-live' if running_jobs }}"><i class="live-dot"></i><span>{% if running_jobs %}{{ running_jobs|length }} run{{ 's' if running_jobs|length > 1 }} active{% else %}Idle{% endif %}</span></span>
+    <button type="button" class="secondary small" id="notify-toggle" hidden title="Get a desktop notification when a run finishes or needs you">Notify me</button>
+    <button type="button" class="icon" id="theme-toggle" aria-label="Switch between dark and light theme" title="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn small" href="{{ url_for('new_form') }}" title="New application (press N)">＋ New</a>
+  </div>
+</header>
+<main class="{% block mainclass %}{% endblock %}">
+{% if pause %}
+<div class="notice pausebar" role="status">
+  <span><span class="strong">Paused: your Claude usage limit was reached.</span>
+    {{ pause.waiting }} run{{ 's' if pause.waiting != 1 }} will continue by {{ 'itself' if pause.waiting == 1 else 'themselves' }} at {{ pause.until }}. Nothing is lost and nothing extra is charged.</span>
+  <form method="post" action="{{ url_for('resume_runs') }}"><input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="next" value="{{ request.path }}">
+    <button class="secondary small">Try again now</button></form>
+</div>
+{% endif %}
+{% block body %}{% endblock %}
+</main>
+<footer>Local only · runs on your Claude subscription{% for u in usage %} · {{ u.label }} limit {{ u.percent }}% used{% endfor %}</footer>
+<div class="toasts" id="toasts" aria-live="polite">
+  {% for msg in get_flashed_messages() %}<div class="toast" role="status"><span>{{ msg }}</span><button type="button" class="icon" data-dismiss aria-label="Dismiss">×</button></div>{% endfor %}
+</div>
+<dialog class="sheet" id="confirm"><h2 data-title></h2><p class="muted" data-body></p>
+  <div class="btnrow"><button type="button" class="secondary" data-no>Cancel</button><button type="button" data-yes>Confirm</button></div></dialog>
+<script type="application/json" id="nav-data">{{ {"apps": nav_apps, "pages": [
+  {"title": "Applications", "url": url_for('dashboard')}, {"title": "New application", "url": url_for('new_form')},
+  {"title": "Bank", "url": url_for('bank_page')}, {"title": "Skill gaps", "url": url_for('gaps_page')},
+  {"title": "Insights", "url": url_for('insights_page')}, {"title": "Settings", "url": url_for('settings_page')},
+  {"title": "Setup", "url": url_for('setup_page')}]}|tojson }}</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='ui.js') }}"></script>
+</body></html>

@@ -1,0 +1,18 @@
+id: greenleaf-intern
+kind: experience
+title: Marketing Intern
+org: Greenleaf Community Radio
+location: Chicago, IL
+start: Jan 2023
+end: May 2023
+priority: 2
+tech: [Canva, Mailchimp, social media]
+facts:
+  - text: "Scheduled 120 social media posts and designed 25 graphics in Canva for the spring fundraiser."
+    confidence: confirmed
+    source: example
+  - text: "The fundraiser raised $48,000, which was 15% above its goal."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Scheduled 120 social media posts and designed 25 graphics in Canva for a fundraiser that raised $48,000, 15% above goal."

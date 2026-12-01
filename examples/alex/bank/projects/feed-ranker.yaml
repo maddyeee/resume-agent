@@ -1,0 +1,17 @@
+id: feed-ranker
+kind: project
+title: "Feed Ranker: Learning to Rank News Articles"
+org: Distributed Systems course project
+date_label: "2022"
+priority: 2
+tech: [Python, machine learning, scikit-learn, pandas]
+facts:
+  - text: "Trained a gradient-boosted ranking model with scikit-learn on 2 million click events prepared with pandas."
+    confidence: confirmed
+    source: example
+  - text: "Improved ranking quality over the course baseline from 0.61 to 0.68."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Trained a gradient-boosted ranking model with scikit-learn on 2 million click events prepared with pandas."
+  - "Improved ranking quality over the course baseline from 0.61 to 0.68."

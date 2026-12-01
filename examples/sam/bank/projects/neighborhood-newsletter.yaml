@@ -1,0 +1,16 @@
+id: neighborhood-newsletter
+kind: project
+title: "Neighborhood Newsletter"
+org: Personal project
+date_label: "2024"
+priority: 2
+tech: [Mailchimp, copywriting]
+facts:
+  - text: "Write and send a monthly neighborhood newsletter to 900 subscribers with Mailchimp."
+    confidence: confirmed
+    source: example
+  - text: "The newsletter has an average open rate of 48%."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Write and send a monthly neighborhood newsletter to 900 subscribers with Mailchimp, with an average open rate of 48%."

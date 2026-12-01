@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="pagehead"><div>
+  <h1>New application</h1>
+  <p class="sub">Paste the posting. Company and title are optional; the analyzer fills them in.</p>
+</div></div>
+<form method="post" class="card narrow">
+  <input type="hidden" name="_token" value="{{ token }}">
+  {% if error %}<p class="err">{{ error }}{% if dup %} <a href="{{ url_for('app_page', aid=dup.id) }}">Open the existing one</a>.{% endif %}</p>{% endif %}
+  <label for="link" style="margin-top:0">Job link</label>
+  <input type="url" id="link" name="link" placeholder="https://…" value="{{ form.link if form }}">
+  {% if dup %}<label class="choice"><input type="checkbox" name="again" value="1"> Add it again anyway</label>{% endif %}
+  <div class="row">
+    <div><label for="company">Company</label><input type="text" id="company" name="company" value="{{ form.company if form }}"></div>
+    <div><label for="role">Role title</label><input type="text" id="role" name="role" value="{{ form.role if form }}"></div>
+    <div style="flex:0 0 22%"><label for="req_id">Req ID</label><input type="text" id="req_id" name="req_id" value="{{ form.req_id if form }}"></div>
+  </div>
+  <label for="jd">Job description</label>
+  <textarea id="jd" name="jd" style="min-height:340px" required>{{ form.jd if form }}</textarea>
+  <p class="muted small" style="margin:12px 0 4px">After you start: the posting is analyzed and fit-checked for free. Strong fits are tailored straight away; anything else waits for your go-ahead.</p>
+  <p class="muted small" style="margin:0 0 16px"><span class="strong">Several at once:</span> paste them all here with a line containing only <code>---</code> between postings. If a posting's first line is its link, the link is picked up. The fields above are ignored for a batch.</p>
+  <button>Start</button>
+</form>
+{% endblock %}

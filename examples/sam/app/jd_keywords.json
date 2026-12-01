@@ -1,0 +1,95 @@
+{
+  "company": "Juniper Home Goods",
+  "title": "Marketing Analyst",
+  "title_core": "Marketing Analyst",
+  "keywords": [
+    {
+      "term": "A/B tests",
+      "importance": "required",
+      "category": "methodology",
+      "aliases": [
+        "A/B testing"
+      ]
+    },
+    {
+      "term": "Google Analytics",
+      "importance": "required",
+      "category": "tool",
+      "aliases": []
+    },
+    {
+      "term": "SQL",
+      "importance": "required",
+      "category": "language",
+      "aliases": []
+    },
+    {
+      "term": "Excel",
+      "importance": "required",
+      "category": "tool",
+      "aliases": [
+        "Microsoft Excel"
+      ]
+    },
+    {
+      "term": "Tableau",
+      "importance": "required",
+      "category": "tool",
+      "aliases": []
+    },
+    {
+      "term": "dashboards",
+      "importance": "preferred",
+      "category": "domain",
+      "aliases": []
+    },
+    {
+      "term": "campaign performance",
+      "importance": "preferred",
+      "category": "domain",
+      "aliases": []
+    },
+    {
+      "term": "customer segmentation",
+      "importance": "preferred",
+      "category": "methodology",
+      "aliases": [
+        "segment customers"
+      ]
+    },
+    {
+      "term": "paid search",
+      "importance": "preferred",
+      "category": "domain",
+      "aliases": []
+    },
+    {
+      "term": "HubSpot",
+      "importance": "nice",
+      "category": "tool",
+      "aliases": []
+    },
+    {
+      "term": "Looker",
+      "importance": "nice",
+      "category": "tool",
+      "aliases": []
+    }
+  ],
+  "responsibilities": [
+    "plan and analyse A/B tests for email and landing pages",
+    "report campaign performance in dashboards",
+    "segment customers for seasonal campaigns",
+    "manage paid search budgets"
+  ],
+  "education": {
+    "degree_levels": [
+      "Bachelor"
+    ],
+    "fields": [
+      "Marketing",
+      "Communications"
+    ]
+  },
+  "years_experience_min": 1
+}

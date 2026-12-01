@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+{% from "_macros.html" import ring %}
+{% set fit = st.fit %}
+{% set built = rep and rep.ok %}
+{% block title %}{{ st.meta.role or aid }} · Resume Agent{% endblock %}
+{% block mainclass %}{{ 'wide' if rep and resume_pdf }}{% endblock %}
+{% block body %}
+{# The tabs this application has right now: (key, label, count). The first one is shown unless you chose another. #}
+{% set tabs = [] %}
+{% if built %}{% set _ = tabs.append(('overview', 'Overview', '')) %}{% endif %}
+{% if rep and content and latex %}{% set _ = tabs.append(('edit', 'Edit', '')) %}{% endif %}
+{% if built %}{% set _ = tabs.append(('keywords', 'Keywords', rep.keywords|length)) %}{% endif %}
+{% if st.recruiters %}{% set _ = tabs.append(('contacts', 'Contacts', st.recruiters.contacts|length)) %}{% endif %}
+{% if st.outreach %}{% set _ = tabs.append(('outreach', 'Outreach', '')) %}{% endif %}
+{% if st.followup %}{% set _ = tabs.append(('followup', 'Follow-up', '')) %}{% endif %}
+{% if prep %}{% set _ = tabs.append(('prep', 'Interview prep', '')) %}{% endif %}
+{% if notes %}{% set _ = tabs.append(('notes', 'Notes', '')) %}{% endif %}
+{% set _ = tabs.append(('activity', 'Activity', '')) %}
+{% set first = 'activity' if st.running and not built else tabs[0][0] %}
+
+<a class="back" href="{{ url_for('dashboard') }}">← Applications</a>
+<div class="hero">
+  <span class="avatar big tone" style="--h:{{ (st.meta.company or aid)|hue }}">{{ (st.meta.company or '?')[:1]|upper }}</span>
+  <div class="grow">
+    <h1>{{ st.meta.role or 'Untitled role' }}</h1>
+    <p class="sub">{{ st.meta.company or 'Company pending' }}{% if st.meta.req_id %} · {{ st.meta.req_id }}{% endif %}
+      {% if st.meta.link and st.meta.link != 'n/a' %} · <a href="{{ st.meta.link }}" target="_blank" rel="noopener">Posting ↗</a>{% endif %}</p>
+  </div>
+  <div class="side">
+    <span class="pill {{ 'warn is-live' if st.running else 'warn' if st.waiting else 'ok' if rep and rep.passed else '' }}">{% if st.running %}<i class="live-dot"></i>{% endif %}{{ st.label }}</span>
+    {% if row.status %}
+    <form method="post" action="{{ url_for('app_action', aid=aid) }}" class="statusform s-{{ row.status }}" title="Where this application stands"><input type="hidden" name="_token" value="{{ token }}">
+      <input type="hidden" name="action" value="status">
+      <select name="status" aria-label="Tracker status" data-autosubmit>{% for s in statuses %}<option {{ 'selected' if s == row.status }}>{{ s }}</option>{% endfor %}</select></form>
+    {% endif %}
+  </div>
+</div>
+
+{% include "_strip.html" %}
+
+{% if others %}
+<p class="notice">{{ others|length }} other posting{{ 's' if others|length != 1 }} need{{ 's' if others|length == 1 }} you:
+  {% for o in others[:3] %}<a href="{{ url_for('app_page', aid=o.id) }}">{{ o.role }}{% if o.company %} at {{ o.company }}{% endif %}</a>{{ ', ' if not loop.last }}{% endfor %}{% if others|length > 3 %} and more on the <a href="{{ url_for('dashboard') }}">dashboard</a>{% endif %}</p>
+{% endif %}
+
+{# ---------- fit check: shown until a resume exists ---------- #}
+{% if fit and not built %}
+<section class="card fit">
+  <div class="cardhead"><h2>Fit check</h2><span class="pill {{ 'ok' if fit.verdict == 'strong' else 'bad' if fit.verdict == 'weak' else 'warn' }}">{{ fit.verdict }} fit</span></div>
+  <div class="fitrow">
+    {{ ring(fit.ceiling, 'best case', small=True, label='Best reachable score') }}
+    <ul class="fixes">{% for r in fit.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+  </div>
+  {% set reused_yes = st.gaps.verified|selectattr('same_as')|list %}
+  {% if st.gaps.declined or reused_yes %}
+  <details class="reuse">
+    <summary>{{ st.gaps.declined|length + reused_yes|length }} keyword{{ 's' if st.gaps.declined|length + reused_yes|length != 1 }} answered before, not asked again</summary>
+    <ul>
+      {% for r in reused_yes %}
+      <li><span><span class="strong">{{ r.keyword }}</span>: counted as yes, because it is the same as “{{ r.same_as }}”, which your bank shows.</span>
+        <form method="post" action="{{ url_for('app_action', aid=aid) }}"><input type="hidden" name="_token" value="{{ token }}">
+          <input type="hidden" name="action" value="ask_me"><input type="hidden" name="keyword" value="{{ r.keyword }}"><button class="secondary small">Not the same, ask me</button></form></li>
+      {% endfor %}
+      {% for r in st.gaps.declined %}
+      <li><span><span class="strong">{{ r.keyword }}</span>: you said no{% if r.same_as %} to “{{ r.same_as }}”, which is the same thing{% endif %}. It stays off the resume.</span>
+        <form method="post" action="{{ url_for('app_action', aid=aid) }}"><input type="hidden" name="_token" value="{{ token }}">
+          <input type="hidden" name="action" value="ask_me"><input type="hidden" name="keyword" value="{{ r.keyword }}"><button class="secondary small">{{ 'Not the same, ask me' if r.same_as else 'Ask me again' }}</button></form></li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  {% if st.awaiting_decision %}
+  <div class="btnrow" style="margin-top:18px">
+    <form method="post" action="{{ url_for('app_action', aid=aid) }}" class="inline"><input type="hidden" name="_token" value="{{ token }}">
+      <input type="hidden" name="action" value="go"><button>Tailor it</button></form>
+    <form method="post" action="{{ url_for('app_action', aid=aid) }}" class="inline"><input type="hidden" name="_token" value="{{ token }}">
+      <input type="hidden" name="action" value="skip"><button class="secondary">Skip this posting</button></form>
+    <span class="muted small" style="align-self:center">Tailoring is the expensive step. Nothing has been spent on it yet.</span>
+  </div>
+  {% elif st.awaiting_answers %}
+  <form method="post" action="{{ url_for('app_action', aid=aid) }}" style="margin-top:14px"><input type="hidden" name="_token" value="{{ token }}">
+    <input type="hidden" name="action" value="skip"><button class="secondary small">Skip this posting instead</button></form>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if st.awaiting_answers and 'tailor' not in st.running %}
+<form method="post" action="{{ url_for('app_answers', aid=aid) }}" class="card">
+  <input type="hidden" name="_token" value="{{ token }}">
+  <h2>Before tailoring</h2>
+  <p class="muted">Answer honestly. A yes adds a confirmed fact to your bank for every future job. A no is remembered, so you're never asked again.</p>
+  {% for m in st.gaps.missing %}{% set i = loop.index0 %}
+  <div class="q">
+    {% set cert = m.category == 'certification' %}
+    <div><span class="strong">{% if m.listed %}Your resume lists {{ m.keyword }}. Where did you use it?{% elif cert %}Do you hold {{ m.keyword }}?{% elif m.category in ('methodology', 'domain') %}Does your experience include {{ m.keyword }}?{% else %}Have you actually used {{ m.keyword }}?{% endif %}</span>
+      <span class="pill">{{ m.importance }}</span>{% if m.listed %} <span class="pill ok">on your resume</span>{% endif %}</div>
+    <label class="choice"><input type="radio" name="m{{i}}_has" value="no" {{ 'checked' if not m.listed }} data-toggle="m{{i}}_yes" data-when="yes"> No</label>
+    <label class="choice"><input type="radio" name="m{{i}}_has" value="yes" {{ 'checked' if m.listed }} data-toggle="m{{i}}_yes" data-when="yes"> Yes</label>
+    {% if cert %}<span class="muted small">A yes adds it to your licences and certifications.</span>{% endif %}
+    <div id="m{{i}}_yes" style="display:none" {{ 'hidden' if cert }}>
+      <div class="row">
+        <div style="flex:0 0 34%"><label for="m{{i}}_item">Where</label><select id="m{{i}}_item" name="m{{i}}_item">
+          <option value="">Choose…</option>
+          {% for iid, it in items.items() %}<option value="{{ iid }}">{{ it.title }}</option>{% endfor %}
+        </select></div>
+        <div><label for="m{{i}}_how">What exactly did you do with it? One line; it becomes a fact.</label>
+          <input type="text" id="m{{i}}_how" name="m{{i}}_how" placeholder="e.g. Built the weekly sales dashboard in it and kept it updated for a year"></div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {% for u in st.gaps.unverified %}{% set j = loop.index0 %}
+  <div class="q">
+    <div><span class="strong">Is this true?</span> “{{ u.text }}” <span class="muted small">{{ items[u.item].title if u.item in items else u.item }} · needed for {{ u.keyword }}</span></div>
+    <div class="row" style="margin-top:8px">
+      <div style="flex:0 0 30%"><select name="u{{j}}_action" aria-label="Answer" data-toggle="u{{j}}_new" data-when="reword">
+        <option value="reject">No, it's not accurate</option><option value="confirm">Yes, confirm it</option><option value="reword">Partly; reword it</option>
+      </select></div>
+      <div id="u{{j}}_new" style="display:none"><input type="text" name="u{{j}}_new" aria-label="Accurate version" placeholder="Accurate version"></div>
+    </div>
+  </div>
+  {% endfor %}
+  <button style="margin-top:6px">Save answers</button>
+</form>
+{% endif %}
+
+{# ---------- workspace: tabs on the left, the PDF pinned on the right ---------- #}
+<div class="ws {{ 'has-preview' if rep and resume_pdf }}" id="ws">
+  <div class="tools">
+    <div class="tabbar" id="tabbar" data-key="{{ aid }}" data-first="{{ first }}" {{ 'hidden' if tabs|length == 1 and not (rep and resume_pdf) }}>
+      <div class="seg" role="tablist" aria-label="Sections"><i class="thumb"></i>
+        {% for key, label, count in tabs %}<button type="button" role="tab" data-go="{{ key }}" class="{{ 'on' if key == first }}">{{ label }}{% if count != '' %}<span class="count">{{ count }}</span>{% endif %}</button>{% endfor %}
+      </div>
+      <span class="spacer"></span>
+      {% if rep and resume_pdf %}<button type="button" class="secondary small" id="preview-toggle">Hide preview</button>{% endif %}
+    </div>
+
+    {% if built %}
+    <section class="panel {{ 'on' if first == 'overview' }}" data-panel="overview">
+      <h2 class="ptitle">Overview</h2>
+      <section class="card" id="scorecard">{% include "_score.html" %}</section>
+      <div id="fixes">{% include "_fixes.html" %}</div>
+
+      <section class="card">
+        <h2>Actions</h2>
+        <form method="post" action="{{ url_for('app_action', aid=aid) }}" class="row">
+          <input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="retailor">
+          <input type="text" name="note" aria-label="Note for the re-tailor" placeholder="Optional note, e.g. lead with my latest project">
+          <span style="flex:none"><button {{ 'disabled' if 'tailor' in st.running }}>Re-tailor</button></span>
+        </form>
+        <div class="actions" style="margin-top:14px">
+          {% for act, label in [('followup', 'Draft follow-up'), ('prep', 'Interview prep'), ('posting', 'Check posting'), ('recruiters', 'Re-find contacts'), ('outreach', 'Redo outreach'), ('analyze', 'Re-analyze'), ('open', 'Open folder')] %}
+          <form method="post" action="{{ url_for('app_action', aid=aid) }}"><input type="hidden" name="_token" value="{{ token }}">
+            <input type="hidden" name="action" value="{{ act }}"><button class="secondary">{{ label }}</button></form>
+          {% endfor %}
+        </div>
+        <form method="post" action="{{ url_for('app_action', aid=aid) }}" class="row" style="margin-top:14px">
+          <input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="status">
+          <div style="flex:0 0 30%"><select name="status" aria-label="Tracker status">{% for s in statuses %}<option {{ 'selected' if s == row.status }}>{{ s }}</option>{% endfor %}</select></div>
+          <input type="text" name="note" aria-label="Status note" placeholder="Status note (optional)">
+          <span style="flex:none"><button class="secondary">Update status</button></span>
+        </form>
+      </section>
+
+      {% if st.submitted or st.posting %}
+      <section class="card">
+        {% if st.submitted %}
+        <h2>What you sent</h2>
+        <p>Submitted {{ st.submitted.date }}{% if st.submitted.score is not none %} · score {{ st.submitted.score }}{% endif %}.
+          <a href="{{ url_for('files', relpath=aid ~ '/submitted/' ~ st.submitted.resume) }}" target="_blank">Open that PDF ↗</a></p>
+        {% if st.submitted_changed %}
+        <p class="warn small">The resume has changed since then. The copy you sent is kept in submitted/ and is what interview prep uses.</p>
+        <form method="post" action="{{ url_for('app_action', aid=aid) }}"><input type="hidden" name="_token" value="{{ token }}">
+          <input type="hidden" name="action" value="refreeze"><button class="secondary small" title="Use this if you sent the newer version too">I sent the current version instead</button></form>
+        {% else %}<p class="muted small">The resume beside this is still the one you sent.</p>{% endif %}
+        {% endif %}
+        {% if st.posting %}
+        <h2 {% if st.submitted %}style="margin-top:20px"{% endif %}>Posting</h2>
+        <p><span class="pill {{ 'ok' if st.posting.status == 'open' else 'bad' if st.posting.status == 'closed' else '' }}">{{ st.posting.status }}</span>
+          <span class="muted small">{{ st.posting.evidence }} · checked {{ st.posting.checked|replace('T', ' ') }}</span></p>
+        {% if st.posting.status == 'closed' %}
+        <p class="muted small">A posting that came down is not a rejection; teams often close it once they have enough applicants. A follow-up should say you applied before it closed.</p>
+        <form method="post" action="{{ url_for('app_action', aid=aid) }}"><input type="hidden" name="_token" value="{{ token }}">
+          <input type="hidden" name="action" value="followup_force"><button class="secondary small">Draft a follow-up anyway</button></form>
+        {% endif %}
+        {% endif %}
+      </section>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if rep and content and latex %}
+    <section class="panel {{ 'on' if first == 'edit' }}" data-panel="edit">
+      <h2 class="ptitle">Edit</h2>
+      {% if not rep.ok %}
+      <section class="card"><h2 class="err">The LaTeX did not build</h2><pre class="md">{{ rep.fixes|join('\n') }}</pre>
+        <p class="muted small" style="margin:12px 0 0">Fix it on the LaTeX tab below, or return to the standard layout. Your last good PDF is untouched.</p></section>
+      {% endif %}
+      {% include "_editor.html" %}
+    </section>
+    {% endif %}
+
+    {% if built %}
+    <section class="panel {{ 'on' if first == 'keywords' }}" data-panel="keywords">
+      <h2 class="ptitle">Keywords</h2>
+      {% if cmp %}<section class="card" id="compare">{% include "_compare.html" %}</section>{% endif %}
+      <section class="card flush" id="kwtable">
+        <div class="cardhead"><h2>Keyword table</h2><span class="muted small">{{ rep.keywords|length }} keywords</span></div>
+        <div class="scroll"><table>
+          <tr><th>Keyword</th><th>Importance</th><th>Match</th><th>Where on the page</th><th class="num">Count</th><th>Bank</th></tr>
+          {% for k in rep.keywords|sort(attribute='weight', reverse=True) %}
+          <tr><td class="strong">{{ k.term }}</td><td class="muted">{{ k.importance }}</td>
+              <td><span class="pill {{ 'ok' if k.match == 'exact' else 'warn' if k.match == 'alias' else 'bad' }}">{{ k.match }}</span></td>
+              <td>{{ k.sections|join(', ') or '–' }}</td><td class="num">{{ k.count }}</td><td class="muted">{{ k.bank_status }}</td></tr>
+          {% endfor %}
+        </table></div>
+      </section>
+    </section>
+    {% endif %}
+
+    {% if st.recruiters %}
+    <section class="panel {{ 'on' if first == 'contacts' }}" data-panel="contacts">
+      <h2 class="ptitle">Contacts</h2>
+      <section class="card flush">
+        <h2>Contacts</h2>
+        <div style="padding:0 24px 6px">
+          {% if st.recruiters_check and st.recruiters_check.ok == false %}<p class="err">This list failed validation ({{ st.recruiters_check.error }}). Treat it as unchecked and retry the contact search.</p>{% endif %}
+          {% if st.recruiters.best_first %}<p><span class="strong">Contact first: {{ st.recruiters.best_first }}.</span> {{ st.recruiters.best_first_why }}</p>{% endif %}
+          {% if st.recruiters.email_pattern.pattern %}<p class="muted small">Email pattern, unverified: {{ st.recruiters.email_pattern.pattern }}@{{ st.recruiters.email_pattern.domain }} · {{ st.recruiters.email_pattern.confidence }} confidence</p>{% endif %}
+        </div>
+        <div class="scroll"><table>
+          <tr><th>Name</th><th>Type</th><th>Why</th><th>Confidence</th><th>Email guess</th><th></th></tr>
+          {% for c in st.recruiters.contacts %}{% set prior = st.prior_contact.get(c.name|lower|trim, []) %}
+          <tr><td>{% if c.linkedin_url %}<a class="strong" href="{{ c.linkedin_url }}" target="_blank" rel="noopener">{{ c.name }}</a>{% else %}<span class="strong">{{ c.name }}</span>{% endif %}
+                <div class="muted small">{{ c.title }}</div>
+                {% for m in prior %}<div class="warn small">Already messaged {{ m.date }} about {{ m.role }}</div>{% endfor %}</td>
+              <td class="muted">{{ c.category|replace('_', ' ') }}</td>
+              <td>{{ c.why }} <a class="small" href="{{ c.source_url }}" target="_blank" rel="noopener">source ↗</a></td>
+              <td class="muted">{{ c.confidence }}</td><td class="muted small">{{ c.email_guess or '–' }}</td>
+              <td class="num">{% if c.name in (row.contacts|map(attribute='name')|list) %}<span class="pill ok">contacted</span>{% else %}
+                <form method="post" action="{{ url_for('app_action', aid=aid) }}"><input type="hidden" name="_token" value="{{ token }}">
+                  <input type="hidden" name="action" value="contacted"><input type="hidden" name="name" value="{{ c.name }}"><input type="hidden" name="url" value="{{ c.linkedin_url }}">
+                  <button class="secondary small">Mark contacted</button></form>{% endif %}</td></tr>
+          {% endfor %}
+        </table></div>
+      </section>
+    </section>
+    {% endif %}
+
+    {% if st.outreach %}
+    <section class="panel {{ 'on' if first == 'outreach' }}" data-panel="outreach">
+      <h2 class="ptitle">Outreach</h2>
+      <section class="card">
+        <h2>Outreach drafts</h2>
+        {% if st.outreach_check and st.outreach_check.lint_errors %}<p class="err">Needs a fix: {{ st.outreach_check.lint_errors|join('; ') }}</p>{% endif %}
+        {% for m in st.outreach.messages %}{% set n = loop.index0 %}
+        <div class="msg">
+          <span class="strong">{{ m.contact }}</span>
+          <div class="meta"><span>LinkedIn note · {{ m.linkedin_note|length }} / 300</span><button class="secondary small" data-copy="#li{{n}}">Copy</button></div>
+          <div class="text" id="li{{n}}">{{ m.linkedin_note }}</div>
+          {% if m.email_body %}
+          <div class="meta"><span>Email · {{ m.email_subject }}</span><button class="secondary small" data-copy="#em{{n}}">Copy</button></div>
+          <div class="text" id="em{{n}}">{{ m.email_body }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+        <div class="msg">
+          <span class="strong">Cover letter</span>
+          <div class="meta"><span>{% if cover_pdf %}<a href="{{ url_for('files', relpath=aid ~ '/' ~ cover_pdf) }}" target="_blank">Open PDF ↗</a>{% endif %}</span><button class="secondary small" data-copy="#cl">Copy</button></div>
+          <div class="text" id="cl">{{ st.outreach.cover_letter.greeting }}
+
+{{ st.outreach.cover_letter.paragraphs|join('\n\n') }}
+
+{{ st.outreach.cover_letter.closing }}</div>
+        </div>
+      </section>
+    </section>
+    {% endif %}
+
+    {% if st.followup %}
+    <section class="panel {{ 'on' if first == 'followup' }}" data-panel="followup">
+      <h2 class="ptitle">Follow-up</h2>
+      <section class="card">
+        <div class="cardhead"><h2>Follow-up drafts</h2>
+          <form method="post" action="{{ url_for('app_action', aid=aid) }}"><input type="hidden" name="_token" value="{{ token }}">
+            <input type="hidden" name="action" value="followup_sent"><button class="secondary small">Mark follow-up sent</button></form></div>
+        {% if st.followup_check and st.followup_check.lint_errors %}<p class="err">Needs a fix: {{ st.followup_check.lint_errors|join('; ') }}</p>{% endif %}
+        {% if row.followups %}<p class="muted small">Sent so far: {{ row.followups|join(', ') }}</p>{% endif %}
+        {% for m in st.followup.messages %}{% set n = loop.index0 %}
+        <div class="msg">
+          <span class="strong">{{ m.contact }}</span>
+          <div class="meta"><span>{{ 'LinkedIn' if m.channel == 'linkedin' else 'Email' }}{% if m.subject %} · {{ m.subject }}{% endif %}{% if m.channel == 'linkedin' %} · {{ m.text|length }} / 300{% endif %}</span><button class="secondary small" data-copy="#fu{{n}}">Copy</button></div>
+          <div class="text" id="fu{{n}}">{{ m.text }}</div>
+        </div>
+        {% endfor %}
+      </section>
+    </section>
+    {% endif %}
+
+    {% if prep %}
+    <section class="panel {{ 'on' if first == 'prep' }}" data-panel="prep"><h2 class="ptitle">Interview prep</h2>
+      <section class="card"><h2>Interview prep</h2><pre class="md">{{ prep }}</pre></section></section>
+    {% endif %}
+    {% if notes %}
+    <section class="panel {{ 'on' if first == 'notes' }}" data-panel="notes"><h2 class="ptitle">Notes</h2>
+      <section class="card"><h2>Tailor notes</h2><pre class="md">{{ notes }}</pre></section></section>
+    {% endif %}
+
+    <section class="panel {{ 'on' if first == 'activity' }}" data-panel="activity">
+      <h2 class="ptitle">Activity</h2>
+      <section class="card">
+        <div class="cardhead"><h2>Activity</h2>{% if history %}<span class="muted small clip" style="text-align:right">{{ history[-1] }}</span>{% endif %}</div>
+        <div class="log" data-stream="{{ url_for('app_stream', aid=aid, since=since) }}">{{ history|join('\n') }}
+</div>
+      </section>
+      <section class="card">
+        <div class="cardhead"><h2>Files</h2><span class="muted small">{{ files|length }}</span></div>
+        <ul class="files">{% for f in files %}<li><a href="{{ url_for('files', relpath=aid ~ '/' ~ f) }}" target="_blank" title="{{ f }}">{{ f }}</a></li>{% endfor %}</ul>
+      </section>
+    </section>
+  </div>
+
+  {% if rep and resume_pdf %}
+  <section class="card preview" style="view-transition-name:{{ aid|ident }}">
+    {% include "_srcbar.html" %}
+    <iframe class="pdf" id="pdf" title="Resume preview" data-src="{{ url_for('files', relpath=aid ~ '/' ~ resume_pdf) }}" src="{{ url_for('files', relpath=aid ~ '/' ~ resume_pdf) }}#toolbar=0&navpanes=0&view=FitH"></iframe>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

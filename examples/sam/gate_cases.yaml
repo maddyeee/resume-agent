@@ -1,0 +1,107 @@
+# Lines the check must accept (pass) and must refuse (fail, with the kind of refusal).
+# Each line is tried as the only bullet of that job or project of this made-up person.
+pass:
+- item: harbor-analyst
+  line: Ran 14 A/B tests on email subject lines and landing pages, lifting click-through rate from 2.1% to 3.4%.
+- item: harbor-analyst
+  line: Built a weekly Tableau dashboard of campaign performance used by 6 managers.
+- item: harbor-analyst
+  line: Managed a $120,000 annual Google Ads budget and lowered cost per acquisition by 22%.
+- item: harbor-analyst
+  line: Managed a $120k annual Google Ads budget, lowering cost per acquisition by 22%.
+- item: harbor-analyst
+  line: Segmented 85,000 customers with SQL and Excel for 5 seasonal campaigns.
+- item: harbor-analyst
+  line: Grew the email list from 40,000 to 58,000 subscribers in 12 months using Mailchimp.
+- item: harbor-analyst
+  line: Wrote SEO briefs for 30 product pages, raising organic sessions 35% year over year.
+- item: harbor-analyst
+  line: Reported campaign performance to 6 managers through a weekly Tableau dashboard.
+- item: harbor-analyst
+  line: Analysed organic sessions in Google Analytics after SEO updates to 30 product pages.
+- item: harbor-analyst
+  line: Planned and analysed 14 A/B tests for email marketing and landing pages.
+- item: harbor-analyst
+  line: Collaborated with cross-functional teams on 5 seasonal campaigns.
+- item: harbor-analyst
+  line: Used customer segmentation in SQL to target 85,000 customers.
+- item: harbor-analyst
+  line: Improved click-through rate from 2.1% to 3.4% through A/B testing of subject lines.
+- item: harbor-analyst
+  line: Lowered cost per acquisition by 22% on a $120,000 paid search budget.
+- item: harbor-analyst
+  line: Tracked KPIs for 5 seasonal campaigns in Excel.
+- item: greenleaf-intern
+  line: Scheduled 120 social media posts and designed 25 graphics in Canva for the spring fundraiser.
+- item: greenleaf-intern
+  line: Supported a fundraiser that raised $48,000, 15% above its goal.
+- item: spending-survey
+  line: Designed and ran a 22-question survey in Qualtrics that collected 412 responses.
+- item: spending-survey
+  line: Found that 61% of respondents used a budgeting app after analysing results in Excel.
+- item: neighborhood-newsletter
+  line: Write and send a monthly newsletter to 900 subscribers with Mailchimp, averaging a 48% open rate.
+fail:
+- item: harbor-analyst
+  line: Lifted click-through rate by 62%.
+  kind: number
+- item: harbor-analyst
+  line: Built dashboards in Looker for 6 managers.
+  kind: tech
+- item: harbor-analyst
+  line: Automated email journeys in HubSpot.
+  kind: tech
+- item: harbor-analyst
+  line: Managed a $250,000 Google Ads budget.
+  kind: number
+- item: harbor-analyst
+  line: Tripled the email list in 12 months.
+  kind: number
+- item: harbor-analyst
+  line: Ran campaigns in Salesforce for 5 seasonal launches.
+  kind: tech
+- item: harbor-analyst
+  line: Built attribution models in Python.
+  kind: tech
+- item: harbor-analyst
+  line: Segmented 85,000 customers with SQL and Snowflake.
+  kind: tech
+- item: harbor-analyst
+  line: Managed Meta Ads and Google Ads budgets.
+  kind: tech
+- item: harbor-analyst
+  line: Earned the Google Analytics Individual Qualification.
+  kind: unbacked
+- item: harbor-analyst
+  line: Presented results to the CMO and the Board.
+  kind: unbacked
+- item: harbor-analyst
+  line: Used growth hacking to grow the email list.
+  kind: excluded
+- item: harbor-analyst
+  line: Ran 14 A/B tests using Optimizely.
+  kind: unbacked
+- item: harbor-analyst
+  line: Increased revenue by $2.4M through seasonal campaigns.
+  kind: number
+- item: harbor-analyst
+  line: Managed dozens of seasonal campaigns.
+  kind: number
+- item: greenleaf-intern
+  line: Designed 25 graphics in Adobe Photoshop.
+  kind: tech
+- item: greenleaf-intern
+  line: Designed 25 graphics in Canva and edited audio in Audacity.
+  kind: unbacked
+- item: greenleaf-intern
+  line: Raised $75,000 for the spring fundraiser.
+  kind: number
+- item: spending-survey
+  line: Ran a regression in SPSS on 412 responses.
+  kind: unbacked
+- item: spending-survey
+  line: Surveyed over 1,000 students.
+  kind: number
+- item: neighborhood-newsletter
+  line: Grew the newsletter to 5k subscribers.
+  kind: number

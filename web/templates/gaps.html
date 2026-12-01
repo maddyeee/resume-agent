@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="pagehead"><div>
+  <h1>Skill gaps</h1>
+  <p class="sub">Keywords your postings ask for that the bank can't back, weighted by importance (required 3, preferred 2, nice 1).</p>
+</div></div>
+
+<form method="post" action="{{ url_for('gaps_spec') }}">
+  <input type="hidden" name="_token" value="{{ token }}">
+  <input type="hidden" name="keywords" id="kws">
+  <section class="card flush">
+    {% if radar %}
+    <div class="scroll"><table>
+      <tr><th></th><th>Keyword</th><th class="num">Demand</th><th class="num">Postings</th><th class="num">Required in</th><th>Bank status</th></tr>
+      {% for r in radar %}
+      <tr><td style="width:36px"><input type="checkbox" name="kw" value="{{ r.term }}" aria-label="Select {{ r.term }}"></td>
+          <td class="strong">{{ r.term }}</td><td class="num">{{ r.score }}</td><td class="num">{{ r.apps|length }}</td>
+          <td class="num">{{ r.required_in }}</td><td class="muted">{{ r.status }}</td></tr>
+      {% endfor %}
+    </table></div>
+    {% else %}
+    <div class="empty"><p>No gaps yet. They appear after your first tailored application.</p></div>
+    {% endif %}
+  </section>
+  {% if radar %}
+  <section class="card">
+    <fieldset class="sizes">
+      <legend>How big should the project be?</legend>
+      {% for key, (name, what) in levels.items() %}
+      <label class="size"><input type="radio" name="level" value="{{ key }}" {{ 'checked' if key == 'medium' }}>
+        <span><span class="strong">{{ name }}</span><span class="muted small">{{ what }}</span></span></label>
+      {% endfor %}
+    </fieldset>
+    <button style="margin-top:16px">Draft a project spec for the checked keywords</button>
+  </section>
+  {% endif %}
+</form>
+{% for j in jobs|reverse %}<div class="small" style="margin-top:10px"><a href="{{ url_for('job_page', jid=j.id) }}">{{ j.created }} · {{ j.status }}</a> <span class="muted">{{ j.prompt[10:100]|replace('level=', '') }}</span></div>{% endfor %}
+
+{% for name, text in ideas %}
+<details class="card" style="margin-top:16px"><summary><h2>{{ name }}</h2></summary><pre class="md">{{ text }}</pre></details>
+{% endfor %}
+{% endblock %}

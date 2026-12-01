@@ -1,0 +1,109 @@
+# Lines the check must accept (pass) and must refuse (fail, with the kind of refusal).
+# Each line is tried as the only bullet of that job or project of this made-up person.
+pass:
+- item: northwind-backend
+  line: Built and maintained REST APIs in Python and Django for a shipment-tracking platform with 40+ carrier integrations.
+- item: northwind-backend
+  line: Reduced p95 API latency from 820 ms to 310 ms through Redis caching and rewriting 12 slow PostgreSQL queries.
+- item: northwind-backend
+  line: Migrated 9 services from virtual machines to Docker containers orchestrated on Kubernetes.
+- item: northwind-backend
+  line: Automated testing and deployment with a CI/CD pipeline on GitHub Actions that runs 1,400 unit tests in 6 minutes.
+- item: northwind-backend
+  line: Wrote a nightly Celery job reconciling 250,000 shipment records against carrier feeds, with reports stored in Amazon S3.
+- item: northwind-backend
+  line: Reviewed code for a 5-engineer team and mentored 2 interns.
+- item: northwind-backend
+  line: Improved API reliability by caching hot queries in Redis, cutting p95 latency to 310 ms.
+- item: northwind-backend
+  line: Shipped backend features in Python with unit tests in pytest and code review for every change.
+- item: northwind-backend
+  line: Deployed services to AWS with Docker and Kubernetes.
+- item: northwind-backend
+  line: Collaborated with carrier partners to keep 40+ integrations healthy.
+- item: northwind-backend
+  line: Used SQL and PostgreSQL to find and rewrite 12 slow queries.
+- item: northwind-backend
+  line: 'Kept the test suite fast: 1.4k unit tests run in 6 minutes on GitHub Actions.'
+- item: brightlane-intern
+  line: Built 4 React components for an analytics dashboard used by 30 analysts.
+- item: brightlane-intern
+  line: Raised component test coverage from 55% to 85% by writing Jest tests in JavaScript.
+- item: trailmap
+  line: Wrote a map tile server in Go backed by SQLite, with a median response time of 12 ms.
+- item: trailmap
+  line: Open-sourced the project on GitHub, where it has 300+ stars.
+- item: feed-ranker
+  line: Trained a gradient-boosted ranking model with scikit-learn on 2 million click events.
+- item: feed-ranker
+  line: Prepared 2M click events with pandas and improved ranking quality from 0.61 to 0.68.
+- item: campus-rides
+  line: Built the booking service in Java with Spring Boot and MySQL on a team of 4.
+- item: campus-rides
+  line: Handled 600 ride requests from 150 students in the pilot's first month.
+- item: budget-cli
+  line: Writing a command-line budgeting tool in Rust that imports bank statement files.
+fail:
+- item: northwind-backend
+  line: Cut p95 API latency by 70% with Redis caching.
+  kind: number
+- item: northwind-backend
+  line: Built REST APIs in Python and Flask for 40+ carrier integrations.
+  kind: tech
+- item: northwind-backend
+  line: Streamed shipment events through Kafka to downstream services.
+  kind: tech
+- item: northwind-backend
+  line: Provisioned infrastructure with Terraform on AWS.
+  kind: tech
+- item: northwind-backend
+  line: Moved 9 services to Kubernetes and doubled deployment frequency.
+  kind: number
+- item: northwind-backend
+  line: Built data pipelines on Snowflake for shipment analytics.
+  kind: tech
+- item: northwind-backend
+  line: Used Datadog dashboards to track API latency.
+  kind: unbacked
+- item: northwind-backend
+  line: Wrote kubectl plugins to automate rollouts.
+  kind: unbacked
+- item: northwind-backend
+  line: Presented the latency work at PyCon.
+  kind: unbacked
+- item: northwind-backend
+  line: Ran Hadoop jobs to reconcile shipment records.
+  kind: excluded
+- item: northwind-backend
+  line: Mentored 2 interns and won the Northwind President's Award.
+  kind: unbacked
+- item: northwind-backend
+  line: Cut cloud spend by 18% by resizing instances.
+  kind: number
+- item: northwind-backend
+  line: Built GraphQL APIs in Python.
+  kind: tech
+- item: northwind-backend
+  line: Reconciled millions of shipment records every night.
+  kind: number
+- item: brightlane-intern
+  line: Built 4 React components and deployed them with Docker.
+  kind: tech
+- item: brightlane-intern
+  line: Built React components in TypeScript.
+  kind: tech
+- item: trailmap
+  line: Wrote a tile server in Go and Rust.
+  kind: tech
+- item: trailmap
+  line: Served 10,000 daily users.
+  kind: number
+- item: feed-ranker
+  line: Trained a ranking model with PyTorch.
+  kind: tech
+- item: feed-ranker
+  line: Trained an XGBoost ranking model on 2 million click events.
+  kind: unbacked
+- item: campus-rides
+  line: Built the booking service with Spring Boot and PostgreSQL.
+  kind: tech

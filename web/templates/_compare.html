@@ -1,0 +1,12 @@
+<h2>Keywords in context</h2>
+<p class="muted small">Click a keyword to see where the posting uses it and where your resume does. Green is on your resume; red is missing.</p>
+<div class="chips kwchips">
+  {% for c in cmp.chips %}<button type="button" class="kw {{ 'hit' if c.hit else 'miss' }}" data-k="{{ c.k }}" title="{{ c.importance }} · posting {{ c.in_posting }} · resume {{ c.on_resume }}">{{ c.term }}<span class="count">{{ c.on_resume }}</span></button>{% endfor %}
+</div>
+<div class="cmp">
+  <div><div class="panehead">Posting</div>
+    <div class="pane">{% for ln in cmp.posting %}<p>{{ ln }}</p>{% endfor %}</div></div>
+  <div><div class="panehead">Your resume</div>
+    <div class="pane">{% if cmp.has_resume %}{% for b in cmp.resume %}<h4>{{ b.title }}</h4>{% for ln in b.lines %}<p>{{ ln }}</p>{% endfor %}{% endfor %}
+      {% else %}<p class="muted">No resume yet.</p>{% endif %}</div></div>
+</div>

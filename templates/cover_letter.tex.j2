@@ -1,0 +1,38 @@
+%# Cover letter in the resume's visual style. Rendered by `ra outreach`.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.8in,bottom=0.8in,left=0.9in,right=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}          % Latin Modern: the classic LaTeX (Computer Modern) typeface, as scalable outlines
+\usepackage[none]{hyphenat}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon         % put real space characters between words, so any parser sees word boundaries
+\hypersetup{pdftitle={\VAR{p.name|tex} Cover Letter \VAR{company|tex}},pdfauthor={\VAR{p.name|tex}},pdflang={en-US}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{document}
+\raggedright
+\begin{center}
+{\fontsize{21}{23}\selectfont\bfseries \VAR{p.name|upper|tex}}\\[3pt]
+\VAR{contact_line}
+\end{center}
+\vspace{6pt}
+\VAR{date|tex}
+
+\VAR{company|tex}\\
+Re: \VAR{role|tex}
+
+\VAR{cl.greeting|tex}
+
+\BLOCK{for para in cl.paragraphs}
+\VAR{para|tex}
+
+\BLOCK{endfor}
+\VAR{cl.closing|tex}\\
+\VAR{p.name|tex}
+\end{document}

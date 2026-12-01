@@ -1,0 +1,43 @@
+{# ---------- edit the resume: as fields, or as the LaTeX source itself ---------- #}
+{% if content and latex %}
+{% set tex_first = latex.manual or latex.draft or (rep and not rep.ok) %}
+<details class="card" id="editor" data-url="{{ url_for('app_content', aid=aid) }}" data-latex-url="{{ url_for('app_latex', aid=aid) }}"
+         data-token="{{ token }}" data-tab="{{ 'latex' if tex_first else 'fields' }}" {{ 'data-locked=1' if 'tailor' in st.running }} open>
+  <summary><h2>Edit resume</h2><span class="muted small" id="edit-status">{% if 'tailor' in st.running %}Locked while the tailor is running.{% else %}Edit the fields or the LaTeX. Every change is recompiled, re-scored and truth-checked.{% endif %}</span></summary>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="fields">Fields</button>
+    <button type="button" role="tab" data-tab="latex">LaTeX source</button>
+    {% if can_revert %}<form method="post" action="{{ url_for('app_action', aid=aid) }}" class="inline" style="margin-left:auto"><input type="hidden" name="_token" value="{{ token }}">
+      <input type="hidden" name="action" value="revert"><button class="secondary small" title="Drops every manual edit, in the fields and in the LaTeX">Revert to the tailored version</button></form>{% endif %}
+  </div>
+
+  <div data-pane="fields" id="fields-pane">{% include "_fields.html" %}</div>
+
+  <div data-pane="latex" hidden>
+    <p class="muted small" style="margin-top:0">This is <code>{{ latex.name }}</code>, the file {{ latex.engine or 'pdfLaTeX' }} turns into the PDF above. Edit it here or in any LaTeX editor.
+      Keep the <code>%% ra:</code> lines: they tell the checker which bank item each block belongs to.</p>
+    {% if latex.draft %}<p class="warn small" id="tex-draft">Showing your last attempt, which did not compile. The PDF is still the last version that did.
+      <button type="submit" form="tex-discard" class="secondary small">Discard this draft</button></p>{% endif %}
+    <div class="code"><pre class="gutter" id="tex-gutter" aria-hidden="true"></pre><textarea id="tex-src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="LaTeX source of the resume">{{ latex.source }}</textarea></div>
+    <ul class="texerrors" id="tex-errors" aria-live="polite"></ul>
+    <div class="btnrow" style="margin-top:12px;align-items:center">
+      <button type="button" id="tex-compile">Compile</button>
+      <span class="muted small">or ⌘/Ctrl + Enter</span>
+      <button type="button" class="secondary small" data-copy="#tex-src" style="margin-left:auto">Copy</button>
+      <a class="btn secondary" style="height:26px;font-size:12px;padding:0 10px" href="{{ url_for('files', relpath=aid ~ '/' ~ latex.name) }}" download>Download .tex</a>
+      <button type="submit" form="tex-reset" id="tex-reset-btn" class="secondary small" title="Keeps your wording, drops layout changes" {{ 'hidden' if not latex.manual }}>Return to the standard layout</button>
+    </div>
+  </div>
+
+  <template id="tpl-bullet"><div class="bullet"><textarea data-f="bullet" rows="2" aria-label="Bullet"></textarea><button type="button" class="icon" data-act="remove-bullet" aria-label="Remove bullet" title="Remove bullet">×</button><div class="viol"></div></div></template>
+  <template id="tpl-skill"><div class="row skill"><input type="text" data-f="label" aria-label="Skills row label" placeholder="Label" style="flex:0 0 28%"><input type="text" data-f="items" aria-label="Skills, comma separated" placeholder="Skills, comma separated"><span style="flex:none"><button type="button" class="icon" data-act="remove-skill" aria-label="Remove skills row" title="Remove row">×</button></span></div></template>
+  <template id="tpl-entry"><div class="entry"><div class="entryhead"><span class="strong"></span><button type="button" class="secondary small" data-act="remove-entry">Remove project</button></div>
+    <input type="text" data-f="title" aria-label="Title on the resume" placeholder="Title on the resume (leave blank to use the bank title)">
+    <div class="bullets"></div>
+    <div class="btnrow"><button type="button" class="secondary small" data-act="add-bullet">Add bullet</button>
+      <select data-act="bank-bullet" aria-label="Insert a bullet from your bank" class="smallselect"><option value="">Insert a bullet from your bank…</option></select></div></div></template>
+  <script type="application/json" id="bank-items">{{ bank_json|tojson }}</script>
+</details>
+<form method="post" action="{{ url_for('app_action', aid=aid) }}" id="tex-reset" hidden><input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="latex_reset"></form>
+<form method="post" action="{{ url_for('app_action', aid=aid) }}" id="tex-discard" hidden><input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="latex_discard"></form>
+{% endif %}

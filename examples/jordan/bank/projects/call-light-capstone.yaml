@@ -1,0 +1,15 @@
+id: call-light-capstone
+kind: project
+title: "Reducing Call-Light Response Times"
+org: Capstone project, Sonoran State University
+date_label: "2021"
+priority: 1
+facts:
+  - text: "Capstone project on reducing call-light response times on a 24-bed unit."
+    confidence: confirmed
+    source: example
+  - text: "Average response time fell from 6 minutes to 4 minutes over 8 weeks."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Capstone project: reducing call-light response times on a 24-bed unit; average response time fell from 6 minutes to 4 minutes over 8 weeks"

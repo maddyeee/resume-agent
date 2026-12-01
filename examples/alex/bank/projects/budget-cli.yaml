@@ -1,0 +1,15 @@
+id: budget-cli
+kind: project
+title: "Budget CLI"
+org: Personal project
+date_label: "2024"
+status: in_progress
+priority: 6
+tech: [Rust]
+tech_unverified: [WebAssembly]
+facts:
+  - text: "Writing a command-line budgeting tool in Rust; importing bank statement files works."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Writing a command-line budgeting tool in Rust; importing bank statement files works."

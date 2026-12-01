@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="pagehead"><div>
+  <h1>Bank</h1>
+  <p class="sub">Everything a resume is allowed to say. Confirm, reject, or add to it here; the files live in <code>bank/</code>.</p>
+</div></div>
+
+<div class="two">
+  <section class="card">
+    <h2>Add a project</h2>
+    <form method="post" action="{{ url_for('bank_add') }}">
+      <input type="hidden" name="_token" value="{{ token }}">
+      <textarea name="description" aria-label="Project description" placeholder="What you built, your role (solo or team), tools, dates, status, and any measured results. Links welcome."></textarea>
+      <div class="row" style="margin-top:10px; align-items:center">
+        <span class="muted small">Claude structures it and lists follow-up questions.</span>
+        <span style="flex:none"><button>Add to bank</button></span>
+      </div>
+    </form>
+    {% for j in jobs|reverse %}<div class="small" style="margin-top:10px"><a href="{{ url_for('job_page', jid=j.id) }}">{{ j.created }} · {{ j.status }}</a> <span class="muted">{{ j.prompt[13:90] }}…</span></div>{% endfor %}
+  </section>
+  <section class="card">
+    <h2>Your details</h2>
+    <form method="post" action="{{ url_for('bank_edit') }}">
+      <input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="profile">
+      <div class="row">
+        <div><label for="name" style="margin-top:0">Name</label><input type="text" id="name" name="name" value="{{ bank.profile.name }}"></div>
+        <div><label for="email" style="margin-top:0">Email</label><input type="text" id="email" name="email" value="{{ bank.profile.email }}"></div>
+      </div>
+      <div class="row">
+        <div><label for="phone">Phone</label><input type="text" id="phone" name="phone" value="{{ bank.profile.phone }}"></div>
+        <div><label for="location">City, state</label><input type="text" id="location" name="location" value="{{ bank.profile.location }}"></div>
+        <div style="flex:0 0 22%"><label for="years_experience">Years</label><input type="text" id="years_experience" name="years_experience" value="{{ '%g'|format(bank.profile.years_experience) }}"></div>
+      </div>
+      <div class="row">
+        <div><label for="linkedin">LinkedIn</label><input type="text" id="linkedin" name="linkedin" value="{{ bank.profile.linkedin }}" placeholder="linkedin.com/in/your-handle"></div>
+        <div><label for="github">GitHub</label><input type="text" id="github" name="github" value="{{ bank.profile.github }}" placeholder="github.com/your-handle"></div>
+        <div><label for="website">Website</label><input type="text" id="website" name="website" value="{{ bank.profile.website }}"></div>
+      </div>
+      <label for="target_roles">Jobs you apply for</label>
+      <input type="text" id="target_roles" name="target_roles" value="{{ bank.profile.target_roles|join(', ') }}">
+      <label for="resources">Tools and access you have for building projects</label>
+      <input type="text" id="resources" name="resources" value="{{ bank.profile.resources }}" placeholder="e.g. a university software licence, cloud free tier">
+      <div class="row" style="margin-top:12px; align-items:center">
+        <span class="muted small">Shown in the header of every resume.</span>
+        <span style="flex:none"><button class="secondary">Save details</button></span>
+      </div>
+    </form>
+  </section>
+</div>
+
+<section class="card flush items">
+  {% for it in bank.items.values()|sort(attribute='priority')|sort(attribute='kind') %}
+  {% set usable = it.facts|selectattr('confidence', 'in', ['confirmed', 'consistent'])|list %}
+  {% set unverified = it.facts|rejectattr('confidence', 'in', ['confirmed', 'consistent'])|list %}
+  {% set open_count = unverified|length + it.tech_unverified|length %}
+  <details id="{{ it.id }}">
+    <summary>
+      <div class="grow"><span class="strong">{{ it.title }}</span>
+        <div class="muted small">{{ it.org }}{% if it.dates() %} · {{ it.dates()|replace('--', '–') }}{% endif %}</div></div>
+      {% if open_count %}<span class="pill warn">{{ open_count }} to confirm</span>{% endif %}
+      {% if it.status != 'completed' %}<span class="pill">{{ it.status|replace('_', ' ') }}</span>{% endif %}
+      {% if not it.include_by_default %}<span class="pill">not default</span>{% endif %}
+      <span class="pill">{{ it.kind }}</span>
+      <span class="muted small nowrap">{{ usable|length }} fact{{ 's' if usable|length != 1 }} · {{ it.tech|length }} terms</span>
+    </summary>
+
+    {% if open_count %}
+    <h3 style="margin-top:0">Waiting for you</h3>
+    <p class="muted small">Never used on a resume until you confirm. Reject what isn't true.</p>
+    {% for kind, entries in (('fact', unverified|map(attribute='text')|list), ('tech', it.tech_unverified)) %}{% for text in entries %}
+    <div class="confirm"><span>{{ text }}{% if kind == 'tech' %} <span class="muted small">(tool or term)</span>{% endif %}</span>
+      <span class="btnrow">{% for act, label in (('confirm', 'True'), ('reject', 'Not true')) %}
+        <form method="post" action="{{ url_for('bank_edit') }}"><input type="hidden" name="_token" value="{{ token }}">
+          <input type="hidden" name="action" value="{{ act }}"><input type="hidden" name="item" value="{{ it.id }}">
+          <input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="text" value="{{ text }}">
+          <button class="secondary small">{{ label }}</button></form>{% endfor %}</span></div>
+    {% endfor %}{% endfor %}
+    {% endif %}
+
+    <h3 {% if not open_count %}style="margin-top:0"{% endif %}>Facts</h3>
+    <ul>{% for f in usable %}<li>{{ f.text }} <span class="pill {{ 'ok' if f.confidence == 'confirmed' }}">{{ f.confidence }}</span></li>{% endfor %}</ul>
+    <form method="post" action="{{ url_for('bank_edit') }}" class="row">
+      <input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="add_fact"><input type="hidden" name="item" value="{{ it.id }}">
+      <input type="text" name="text" aria-label="New fact for {{ it.title }}" placeholder="Add a true fact: what you did, with what, and any result">
+      <span style="flex:none"><button class="secondary">Add fact</button></span>
+    </form>
+
+    <details class="reuse"><summary>Edit title, employer and dates</summary>
+      <form method="post" action="{{ url_for('bank_edit') }}" style="margin-top:8px">
+        <input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="item"><input type="hidden" name="item" value="{{ it.id }}">
+        <div class="row">
+          <div><input type="text" name="title" value="{{ it.title }}" aria-label="Title"></div>
+          <div><input type="text" name="org" value="{{ it.org }}" aria-label="Employer or context" placeholder="Employer or context"></div>
+          <div style="flex:0 0 20%"><input type="text" name="location" value="{{ it.location }}" aria-label="Place" placeholder="City, state"></div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          {% if it.kind == 'experience' %}
+          <div><input type="text" name="start" value="{{ it.start }}" aria-label="Start" placeholder="Start, e.g. Jul 2022"></div>
+          <div><input type="text" name="end" value="{{ it.end }}" aria-label="End" placeholder="End, e.g. Present"></div>
+          {% else %}<div><input type="text" name="date_label" value="{{ it.date_label }}" aria-label="When" placeholder="When, e.g. 2023"></div>{% endif %}
+          <span style="flex:none"><button class="secondary">Save</button></span>
+        </div>
+      </form></details>
+
+    <h3>Tools and terms a bullet may name</h3>
+    <div class="chips">{% for t in it.tech %}<span class="pill">{{ t }}</span>{% endfor %}</div>
+    <form method="post" action="{{ url_for('bank_edit') }}" class="row" style="margin-top:10px">
+      <input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="add_tech"><input type="hidden" name="item" value="{{ it.id }}">
+      <input type="text" name="text" aria-label="New term for {{ it.title }}" placeholder="Add a tool, language, protocol, or method you used here" style="max-width:420px">
+      <span style="flex:none"><button class="secondary">Add term</button></span><span></span>
+    </form>
+  </details>
+  {% endfor %}
+</section>
+
+<section class="card" id="certifications"><h2>Licences and certifications</h2>
+  <p class="muted small">Printed in their own section on every resume, and they answer a posting that asks for one.</p>
+  {% for c in bank.profile.certifications %}
+  <form method="post" action="{{ url_for('bank_edit') }}" class="confirm" style="background:var(--raised)"><input type="hidden" name="_token" value="{{ token }}">
+    <input type="hidden" name="action" value="remove_cert"><input type="hidden" name="name" value="{{ c.name }}">
+    <span><span class="strong">{{ c.name }}</span>{% if c.issuer %} <span class="muted small">· {{ c.issuer }}</span>{% endif %}{% if c.date %} <span class="muted small">· {{ c.date }}</span>{% endif %}</span>
+    <span class="btnrow"><button class="secondary small">Remove</button></span></form>
+  {% else %}<p class="muted small">None yet.</p>{% endfor %}
+  <form method="post" action="{{ url_for('bank_edit') }}" class="row" style="margin-top:10px">
+    <input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="add_cert">
+    <input type="text" name="name" aria-label="Licence or certification" placeholder="e.g. Registered Nurse (RN), PMP, AWS Certified Solutions Architect">
+    <div style="flex:0 0 26%"><input type="text" name="issuer" aria-label="Issued by" placeholder="Issued by (optional)"></div>
+    <div style="flex:0 0 16%"><input type="text" name="date" aria-label="When" placeholder="When (optional)"></div>
+    <span style="flex:none"><button class="secondary">Add</button></span>
+  </form>
+</section>
+
+<section class="card"><h2>Your standing rules</h2>
+  <p class="muted small">Instructions every resume and message should follow, in your own words. For example: "Never call the internship a full-time job" or "Lead with my research for lab roles".</p>
+  <form method="post" action="{{ url_for('bank_edit') }}">
+    <input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="action" value="rules">
+    <textarea name="rules" aria-label="Standing rules" style="min-height:110px">{{ bank.rules }}</textarea>
+    <button class="secondary" style="margin-top:10px">Save rules</button>
+  </form>
+</section>
+
+<section class="card"><h2>Answers you've given</h2>
+  <p class="muted small">Every answer is kept and reused: a posting only asks about something that isn't settled here. A yes lives as a term and a fact under the job or project above.</p>
+  {% if bank.declined_terms %}
+  <h3>You said no to</h3>
+  {% for t in bank.declined_terms %}
+  <form method="post" action="{{ url_for('bank_edit') }}" class="confirm"><input type="hidden" name="_token" value="{{ token }}">
+    <input type="hidden" name="action" value="ask_again"><input type="hidden" name="text" value="{{ t }}">
+    <span>{{ t }}</span><span class="btnrow"><button class="secondary small" title="Postings that want this will ask you about it again">Ask me again</button></span></form>
+  {% endfor %}
+  {% else %}<p class="muted small">You haven't said no to anything yet.</p>{% endif %}
+  <h3>Never used (fixed list)</h3>
+  <div class="chips">{% for t in bank.excluded_terms %}<span class="pill bad">{{ t }}</span>{% endfor %}</div>
+</section>
+{% endblock %}

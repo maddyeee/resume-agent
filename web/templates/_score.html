@@ -1,0 +1,26 @@
+{% from "_macros.html" import ring %}
+{% set cat_names = {'keyword_coverage': 'Keyword coverage', 'keyword_context': 'Keywords in bullets', 'title_alignment': 'Title and summary',
+                    'responsibility_overlap': 'Responsibilities', 'education_requirements': 'Education', 'parseability': 'Parseability',
+                    'impact_writing': 'Writing', 'skills_integrity': 'Skills integrity', 'length_format': 'Length and fill'} %}
+{% set gate_names = {'one_page': 'One page', 'skills_integrity': 'Skills backed', 'truth': 'Truth check', 'projects': 'Solid projects'} %}
+{% set failing = rep.gates.values()|reject|list|length %}
+<div class="scorehead">
+  {{ ring(rep.score, 'of 100', target=rep.target, label='ATS score, target ' ~ rep.target|int) }}
+  <div>
+    <h2>ATS score</h2>
+    <p class="verdict {{ 'ok' if rep.passed else 'err' if failing else 'warn' }}">{{ 'Ready to send' if rep.passed else (failing ~ ' check' ~ ('s' if failing != 1 else '') ~ ' failing') if failing else 'Below target' }}</p>
+    <p class="muted small">Target {{ rep.target|int }} · honest ceiling {{ rep.ceiling.max_attainable }}{% if rep.iteration %} · {{ rep.iteration }} tailor round{{ 's' if rep.iteration != 1 }}{% endif %}</p>
+    <div class="chips">{% for g, v in rep.gates.items() %}<span class="pill {{ 'ok' if v else 'bad' }}" style="animation-delay:{{ 300 + loop.index0 * 90 }}ms">{{ gate_names.get(g, g) }} {{ '✓' if v else '✗' }}</span>{% endfor %}</div>
+  </div>
+</div>
+{% if rep.layout.pages == 1 and rep.layout.fill < 0.92 %}
+<p class="muted small" style="margin:14px 0 0">The page is {{ (100 * rep.layout.fill)|round|int }}% full.
+  {% if rep.unused %}{{ rep.unused|length }} fact{{ 's' if rep.unused|length != 1 }} in your bank are not on it yet; a re-tailor will use them.
+  {% else %}Everything your bank says about these jobs and projects is already on it{% if rep.ceiling.short_page %}, which costs {{ rep.ceiling.short_page }} points{% endif %}. To fill it, add to your <a href="{{ url_for('bank_page') }}">bank</a>: another job, a project, or results you remember.{% endif %}</p>
+{% endif %}
+<div class="cats">
+  {% for k, c in rep.categories.items() %}
+  <span>{{ cat_names.get(k, k|replace('_', ' ')) }}</span><span class="bar"><i style="width:{{ (100 * c.points / c.max)|round }}%;--i:{{ loop.index0 }}"></i></span><span class="v">{{ c.points }} / {{ c.max }}</span>
+  {% endfor %}
+  {% if rep.penalty.points %}<span class="err">Stuffing penalty</span><span></span><span class="v err">−{{ rep.penalty.points }}</span>{% endif %}
+</div>

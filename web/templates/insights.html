@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Insights · Resume Agent{% endblock %}
+{% block body %}
+<div class="pagehead"><div>
+  <h1>Insights</h1>
+  <p class="sub">What got a response. An application counts once you mark it applied; a response is a reply, an interview, or an offer.</p>
+</div></div>
+
+<div class="stats">
+  {% for f in d.funnel %}<div><b>{{ f.n }}</b><span>{{ f.label|lower }}</span></div>{% endfor %}
+</div>
+
+{% if not d.enough %}
+<section class="card"><p class="muted" style="margin:0">Fewer than {{ d.min_sample }} submitted applications so far. The splits below will fill in as you record outcomes; until then, read them as anecdotes, not patterns.</p></section>
+{% endif %}
+
+<div class="two">
+  {% for g in d.groups %}
+  <section class="card flush">
+    <h2>{{ g.title }}</h2>
+    {% if g.rows %}
+    <table><tr><th></th><th class="num">Applied</th><th class="num">Responses</th><th class="num">Rate</th></tr>
+      {% for r in g.rows %}<tr><td class="strong">{{ r.label }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.positive }}</td><td class="num">{{ r.rate }}%</td></tr>{% endfor %}
+    </table>
+    {% else %}<div class="empty" style="padding:28px 20px">Nothing to show yet.</div>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+<p class="muted small">To record an outcome, set the status on the dashboard or the application page: applied, contacted, replied, interviewing, offer, or rejected.</p>
+{% endblock %}

@@ -1,0 +1,115 @@
+{
+  "company": "Cobalt Freight",
+  "title": "Backend Engineer",
+  "title_core": "Backend Engineer",
+  "keywords": [
+    {
+      "term": "Python",
+      "importance": "required",
+      "category": "language",
+      "aliases": []
+    },
+    {
+      "term": "REST APIs",
+      "importance": "required",
+      "category": "standard",
+      "aliases": [
+        "REST API"
+      ]
+    },
+    {
+      "term": "PostgreSQL",
+      "importance": "required",
+      "category": "tool",
+      "aliases": [
+        "Postgres"
+      ]
+    },
+    {
+      "term": "Redis",
+      "importance": "required",
+      "category": "tool",
+      "aliases": []
+    },
+    {
+      "term": "Docker",
+      "importance": "required",
+      "category": "tool",
+      "aliases": []
+    },
+    {
+      "term": "Kubernetes",
+      "importance": "required",
+      "category": "tool",
+      "aliases": [
+        "K8s"
+      ]
+    },
+    {
+      "term": "CI/CD",
+      "importance": "required",
+      "category": "methodology",
+      "aliases": []
+    },
+    {
+      "term": "unit tests",
+      "importance": "preferred",
+      "category": "methodology",
+      "aliases": [
+        "unit testing"
+      ]
+    },
+    {
+      "term": "API latency",
+      "importance": "preferred",
+      "category": "domain",
+      "aliases": []
+    },
+    {
+      "term": "code review",
+      "importance": "preferred",
+      "category": "methodology",
+      "aliases": []
+    },
+    {
+      "term": "Go",
+      "importance": "nice",
+      "category": "language",
+      "aliases": []
+    },
+    {
+      "term": "gRPC",
+      "importance": "nice",
+      "category": "standard",
+      "aliases": []
+    },
+    {
+      "term": "Terraform",
+      "importance": "nice",
+      "category": "tool",
+      "aliases": []
+    },
+    {
+      "term": "mentor",
+      "importance": "nice",
+      "category": "soft",
+      "aliases": []
+    }
+  ],
+  "responsibilities": [
+    "build and maintain REST APIs in Python",
+    "improve API latency and reliability",
+    "run services in Docker and Kubernetes",
+    "keep CI/CD fast and write unit tests",
+    "review code and mentor other engineers"
+  ],
+  "education": {
+    "degree_levels": [
+      "Bachelor"
+    ],
+    "fields": [
+      "Computer Science"
+    ]
+  },
+  "years_experience_min": 2
+}

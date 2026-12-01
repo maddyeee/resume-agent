@@ -1,0 +1,17 @@
+id: spending-survey
+kind: project
+title: "Student Spending Survey"
+org: Marketing Research course project
+date_label: "2022"
+priority: 1
+tech: [survey design, Qualtrics, Microsoft Excel, statistics]
+facts:
+  - text: "Designed and ran a 22-question survey in Qualtrics that collected 412 responses."
+    confidence: confirmed
+    source: example
+  - text: "Analysed the results in Excel and found that 61% of respondents used a budgeting app."
+    confidence: confirmed
+    source: example
+bullets:
+  - "Designed and ran a 22-question survey in Qualtrics that collected 412 responses."
+  - "Analysed the results in Excel and found that 61% of respondents used a budgeting app."
